@@ -1,0 +1,4665 @@
+[
+  {
+    "alert_id": "ALERT-000001",
+    "flow_id": "172.16.0.1-192.168.10.50-53317-80-TCP",
+    "timestamp": "T+3269.649s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 53317
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "DoS",
+    "confidence_score": 0.9976,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0009
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0004
+      },
+      {
+        "class": "BruteForce",
+        "probability": 0.0003
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1499.002",
+      "technique_name": "Endpoint Denial of Service: Service Exhaustion Flood",
+      "tactic": "Impact",
+      "technique_confidence": 0.6315
+    },
+    "incident_similarity": 0.9973,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "DoS",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.5762,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5149,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.7677
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -4.027,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -4.005,
+          "direction": "below",
+          "raw_value": 0.4615
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "z_score": -3.335,
+          "direction": "below",
+          "raw_value": 0.7603
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "z_score": 2.618,
+          "direction": "above",
+          "raw_value": 38627198.0
+        },
+        {
+          "feature": "Average Packet Size",
+          "z_score": -2.45,
+          "direction": "below",
+          "raw_value": 22.0259
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 182.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 16.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 181.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 0.9688,
+        "t_src_anomaly_ratio": 0.6875
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.3221
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2432
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2367
+        },
+        {
+          "doc_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris",
+          "kind": "cve",
+          "score": 0.1948
+        },
+        {
+          "doc_id": "T1499",
+          "title": "Endpoint Denial of Service",
+          "kind": "attack-technique",
+          "score": 0.1909
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-016009",
+          "label": "DoS",
+          "resolution": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+          "similarity": 0.9973
+        },
+        {
+          "incident_id": "INC-017475",
+          "label": "DoS",
+          "resolution": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+          "similarity": 0.9968
+        },
+        {
+          "incident_id": "INC-017651",
+          "label": "DoS",
+          "resolution": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+          "similarity": 0.9965
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris"
+        }
+      ]
+    },
+    "explanation": "Why DoS? Total Length of Bwd Packets, Bwd Packet Length Mean, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1499.002 Endpoint Denial of Service: Service Exhaustion Flood. 3 of 3 detection agents concur (signature match), and the closest historical incident (DoS, similarity 1.00) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:53317 -> 192.168.10.50:80/TCP (http). Signature agent: DoS (p=1.00); anomaly agent: Abnormal (score=+0.58); behavioural agent: drift=0.51 [temporal anomaly]. Divergent features: Total Length of Bwd Packets below baseline (z=-4.0), Bwd Packet Length Mean below baseline (z=-4.0), Flow Bytes/s below baseline (z=-3.3). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets no response. tiny packets. low byte rate slow rate connection. idle keep-alive slow rate connection. tiny packets. repeated con': T1499.003 Endpoint Denial of Service: Application Exhaustion Flood (0.32), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.24), T1498.001 Network Denial of Service: Direct Network Flood (0.24).",
+      "Incident memory: 7/7 nearest historical incidents are DoS; closest INC-016009 (DoS, cosine=0.997) was resolved by: Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+      "Cross-agent consistency: 3/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: DoS (p=1.00) mapped to ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood [Impact]."
+    ],
+    "recommended_response": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+    "reasoner": "structured-cot",
+    "ground_truth": "DoS"
+  },
+  {
+    "alert_id": "ALERT-000002",
+    "flow_id": "171.67.238.141-192.168.10.50-22183-80-TCP",
+    "timestamp": "T+1291.962s",
+    "source": {
+      "ip": "171.67.238.141",
+      "port": 22183
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "DDoS",
+    "confidence_score": 0.9976,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0008
+      },
+      {
+        "class": "PortScan",
+        "probability": 0.0005
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0003
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1498.001",
+      "technique_name": "Network Denial of Service: Direct Network Flood",
+      "tactic": "Impact",
+      "technique_confidence": 0.7295
+    },
+    "incident_similarity": 0.9945,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "DDoS",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.6861,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5007,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.7813
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -4.269,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -4.027,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Idle Mean",
+          "z_score": -3.316,
+          "direction": "below",
+          "raw_value": 1.9041
+        },
+        {
+          "feature": "Flow Packets/s",
+          "z_score": 3.158,
+          "direction": "above",
+          "raw_value": 205188.6792
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "z_score": -2.886,
+          "direction": "below",
+          "raw_value": 4.9302
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 487.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 225.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 328.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 1.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.325
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2843
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.2114
+        },
+        {
+          "doc_id": "T1498",
+          "title": "Network Denial of Service",
+          "kind": "attack-technique",
+          "score": 0.1862
+        },
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.1786
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-013266",
+          "label": "DDoS",
+          "resolution": "Diverted traffic to scrubbing centre via BGP; enabled per-source rate limiting at the edge.",
+          "similarity": 0.9945
+        },
+        {
+          "incident_id": "INC-005371",
+          "label": "DDoS",
+          "resolution": "Activated upstream DDoS scrubbing and SYN cookies; geo-filtered botnet sources.",
+          "similarity": 0.9925
+        },
+        {
+          "incident_id": "INC-013012",
+          "label": "DDoS",
+          "resolution": "Activated upstream DDoS scrubbing and SYN cookies; geo-filtered botnet sources.",
+          "similarity": 0.99
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2023-44487",
+          "title": "HTTP/2 Rapid Reset"
+        },
+        {
+          "cve_id": "CVE-2013-5211",
+          "title": "NTP monlist amplification"
+        }
+      ]
+    },
+    "explanation": "Why DDoS? Bwd Packet Length Mean, Total Length of Bwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1498.001 Network Denial of Service: Direct Network Flood. 3 of 3 detection agents concur (signature match), and the closest historical incident (DDoS, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 171.67.238.141:22183 -> 192.168.10.50:80/TCP (http). Signature agent: DDoS (p=1.00); anomaly agent: Abnormal (score=+0.69); behavioural agent: drift=0.50 [temporal anomaly]. Divergent features: Bwd Packet Length Mean below baseline (z=-4.3), Total Length of Bwd Packets below baseline (z=-4.0), Idle Mean below baseline (z=-3.3). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets no response. continuous traffic. high packet rate flood volumetric traffic. high packet rate burst. repeated conn': T1498.001 Network Denial of Service: Direct Network Flood (0.33), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.28), T1583.005 Acquire Infrastructure: Botnet (0.21).",
+      "Incident memory: 7/7 nearest historical incidents are DDoS; closest INC-013266 (DDoS, cosine=0.995) was resolved by: Diverted traffic to scrubbing centre via BGP; enabled per-source rate limiting at the edge.",
+      "Cross-agent consistency: 3/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: DDoS (p=1.00) mapped to ATT&CK T1498.001 Network Denial of Service: Direct Network Flood [Impact]."
+    ],
+    "recommended_response": "Diverted traffic to scrubbing centre via BGP; enabled per-source rate limiting at the edge.",
+    "reasoner": "structured-cot",
+    "ground_truth": "DDoS"
+  },
+  {
+    "alert_id": "ALERT-000003",
+    "flow_id": "172.16.0.1-192.168.10.50-30147-80-TCP",
+    "timestamp": "T+2616.439s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 30147
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "PortScan",
+    "confidence_score": 0.9971,
+    "other_class_probabilities": [
+      {
+        "class": "DoS",
+        "probability": 0.0009
+      },
+      {
+        "class": "BENIGN",
+        "probability": 0.0008
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0004
+      }
+    ],
+    "severity": "LOW",
+    "mitre_attack": {
+      "technique_id": "T1046",
+      "technique_name": "Network Service Discovery",
+      "tactic": "Discovery",
+      "technique_confidence": 0.5785
+    },
+    "incident_similarity": 0.9029,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "PortScan",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.7396,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5414,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.8037
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Average Packet Size",
+          "z_score": -4.8,
+          "direction": "below",
+          "raw_value": 0.5645
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -4.269,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "z_score": -4.163,
+          "direction": "below",
+          "raw_value": 0.5645
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -4.027,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Idle Mean",
+          "z_score": -3.63,
+          "direction": "below",
+          "raw_value": 0.0756
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 631.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 242.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 472.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.8793
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2596
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2008
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1843
+        },
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.1777
+        },
+        {
+          "doc_id": "T1046",
+          "title": "Network Service Discovery",
+          "kind": "attack-technique",
+          "score": 0.1423
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-014201",
+          "label": "PortScan",
+          "resolution": "Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+          "similarity": 0.9029
+        },
+        {
+          "incident_id": "INC-012917",
+          "label": "PortScan",
+          "resolution": "Blocked scanning source at the firewall and verified no exposed unintended services.",
+          "similarity": 0.8986
+        },
+        {
+          "incident_id": "INC-013483",
+          "label": "PortScan",
+          "resolution": "Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+          "similarity": 0.8863
+        }
+      ],
+      "related_cves": []
+    },
+    "explanation": "Why PortScan? Average Packet Size, Bwd Packet Length Mean, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1046 Network Service Discovery. 3 of 3 detection agents concur (signature match), and the closest historical incident (PortScan, similarity 0.90) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:30147 -> 192.168.10.50:80/TCP (http). Signature agent: PortScan (p=1.00); anomaly agent: Abnormal (score=+0.74); behavioural agent: drift=0.54 [temporal anomaly]. Divergent features: Average Packet Size below baseline (z=-4.8), Bwd Packet Length Mean below baseline (z=-4.3), Fwd Packet Length Mean below baseline (z=-4.2). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets. tiny packets. tiny packets no response. continuous traffic. repeated connection attempts same service password g': T1498.001 Network Denial of Service: Direct Network Flood (0.26), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.20), T1583.005 Acquire Infrastructure: Botnet (0.18).",
+      "Incident memory: 7/7 nearest historical incidents are PortScan; closest INC-014201 (PortScan, cosine=0.903) was resolved by: Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+      "Cross-agent consistency: 3/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: PortScan (p=1.00) mapped to ATT&CK T1046 Network Service Discovery [Discovery]."
+    ],
+    "recommended_response": "Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+    "reasoner": "structured-cot",
+    "ground_truth": "PortScan"
+  },
+  {
+    "alert_id": "ALERT-000004",
+    "flow_id": "172.16.0.1-192.168.10.51-21513-21-TCP",
+    "timestamp": "T+1445.862s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 21513
+    },
+    "destination": {
+      "ip": "192.168.10.51",
+      "port": 21,
+      "protocol": "TCP",
+      "service": "ftp"
+    },
+    "attack_type": "BruteForce",
+    "confidence_score": 0.9966,
+    "other_class_probabilities": [
+      {
+        "class": "DoS",
+        "probability": 0.0016
+      },
+      {
+        "class": "BENIGN",
+        "probability": 0.0007
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "MEDIUM",
+    "mitre_attack": {
+      "technique_id": "T1110.001",
+      "technique_name": "Brute Force: Password Guessing",
+      "tactic": "Credential Access",
+      "technique_confidence": 0.849
+    },
+    "incident_similarity": 0.9788,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "BruteForce",
+          "confidence": 0.992,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": -0.2525,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5443,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.6393
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Average Packet Size",
+          "z_score": -2.636,
+          "direction": "below",
+          "raw_value": 17.6019
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "z_score": -2.4,
+          "direction": "below",
+          "raw_value": 10.1962
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -2.015,
+          "direction": "below",
+          "raw_value": 24.5719
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "z_score": -1.796,
+          "direction": "below",
+          "raw_value": 125.7459
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "z_score": -1.223,
+          "direction": "below",
+          "raw_value": 163.0
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 33.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 4.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 7.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.8857
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.3881
+        },
+        {
+          "doc_id": "T1110.003",
+          "title": "Brute Force: Password Spraying",
+          "kind": "attack-technique",
+          "score": 0.271
+        },
+        {
+          "doc_id": "CVE-2018-15473",
+          "title": "OpenSSH username enumeration",
+          "kind": "cve",
+          "score": 0.2603
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2409
+        },
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2039
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-007137",
+          "label": "BruteForce",
+          "resolution": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+          "similarity": 0.9788
+        },
+        {
+          "incident_id": "INC-007320",
+          "label": "BruteForce",
+          "resolution": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+          "similarity": 0.9769
+        },
+        {
+          "incident_id": "INC-007168",
+          "label": "BruteForce",
+          "resolution": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+          "similarity": 0.9748
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2018-15473",
+          "title": "OpenSSH username enumeration"
+        }
+      ]
+    },
+    "explanation": "Why BruteForce? Average Packet Size, Fwd Packet Length Mean, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1110.001 Brute Force: Password Guessing. 2 of 3 detection agents concur (signature match), and the closest historical incident (BruteForce, similarity 0.98) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:21513 -> 192.168.10.51:21/TCP (ftp). Signature agent: BruteForce (p=0.99); anomaly agent: Normal (score=-0.25); behavioural agent: drift=0.54 [temporal anomaly]. Divergent features: Average Packet Size below baseline (z=-2.6), Fwd Packet Length Mean below baseline (z=-2.4), Bwd Packet Length Mean below baseline (z=-2.0). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets. tiny packets. low byte rate slow rate connection. repeated connection attempts same service password guessing. d': T1110.001 Brute Force: Password Guessing (0.39), T1110.003 Brute Force: Password Spraying (0.27), CVE-2018-15473 OpenSSH username enumeration (0.26).",
+      "Incident memory: 7/7 nearest historical incidents are BruteForce; closest INC-007137 (BruteForce, cosine=0.979) was resolved by: Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: BruteForce (p=1.00) mapped to ATT&CK T1110.001 Brute Force: Password Guessing [Credential Access]."
+    ],
+    "recommended_response": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+    "reasoner": "structured-cot",
+    "ground_truth": "BruteForce"
+  },
+  {
+    "alert_id": "ALERT-000005",
+    "flow_id": "172.16.0.1-192.168.10.50-32983-80-TCP",
+    "timestamp": "T+2427.608s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 32983
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "WebAttack",
+    "confidence_score": 0.9972,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0008
+      },
+      {
+        "class": "DoS",
+        "probability": 0.0008
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0004
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "tactic": "Initial Access",
+      "technique_confidence": 0.7777
+    },
+    "incident_similarity": 0.9883,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "WebAttack",
+          "confidence": 0.976,
+          "attack_probability": 0.976
+        },
+        "agent2_anomaly": {
+          "score": -0.1704,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5141,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.635
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Average Packet Size",
+          "z_score": 1.882,
+          "direction": "above",
+          "raw_value": 3268.6515
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": 1.584,
+          "direction": "above",
+          "raw_value": 4514.8499
+        },
+        {
+          "feature": "Active Mean",
+          "z_score": 1.54,
+          "direction": "above",
+          "raw_value": 9086814.9538
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "z_score": 1.495,
+          "direction": "above",
+          "raw_value": 1573251.2222
+        },
+        {
+          "feature": "Service_http",
+          "z_score": 1.456,
+          "direction": "above",
+          "raw_value": "http"
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 209.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 19.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 208.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.4194
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.1859
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.1855
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.1845
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1787
+        },
+        {
+          "doc_id": "T1190",
+          "title": "Exploit Public-Facing Application",
+          "kind": "attack-technique",
+          "score": 0.1387
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-010886",
+          "label": "WebAttack",
+          "resolution": "Sanitised input handling, blocked source IP and reviewed web logs for compromise.",
+          "similarity": 0.9883
+        },
+        {
+          "incident_id": "INC-017603",
+          "label": "WebAttack",
+          "resolution": "Deployed WAF virtual patch for injection payloads and patched vulnerable web application.",
+          "similarity": 0.9876
+        },
+        {
+          "incident_id": "INC-017683",
+          "label": "WebAttack",
+          "resolution": "Sanitised input handling, blocked source IP and reviewed web logs for compromise.",
+          "similarity": 0.9873
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2021-44228",
+          "title": "Apache Log4j2 JNDI remote code execution (Log4Shell)"
+        },
+        {
+          "cve_id": "CVE-2014-6271",
+          "title": "GNU Bash environment variable injection (Shellshock)"
+        }
+      ]
+    },
+    "explanation": "Why WebAttack? Average Packet Size, Bwd Packet Length Mean, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1190 Exploit Public-Facing Application. 2 of 3 detection agents concur (signature match), and the closest historical incident (WebAttack, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:32983 -> 192.168.10.50:80/TCP (http). Signature agent: WebAttack (p=0.98); anomaly agent: Normal (score=-0.17); behavioural agent: drift=0.51 [temporal anomaly]. Divergent features: Average Packet Size above baseline (z=+1.9), Bwd Packet Length Mean above baseline (z=+1.6), Active Mean above baseline (z=+1.5). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'large packets data transfer. large responses. long active periods. repeated connection attempts same service password guessing. destination ': T1110.001 Brute Force: Password Guessing (0.19), T1498.001 Network Denial of Service: Direct Network Flood (0.19), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.18).",
+      "Incident memory: 7/7 nearest historical incidents are WebAttack; closest INC-010886 (WebAttack, cosine=0.988) was resolved by: Sanitised input handling, blocked source IP and reviewed web logs for compromise.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: WebAttack (p=1.00) mapped to ATT&CK T1190 Exploit Public-Facing Application [Initial Access]."
+    ],
+    "recommended_response": "Sanitised input handling, blocked source IP and reviewed web logs for compromise.",
+    "reasoner": "structured-cot",
+    "ground_truth": "WebAttack"
+  },
+  {
+    "alert_id": "ALERT-000006",
+    "flow_id": "192.168.10.8-205.174.165.73-18785-443-TCP",
+    "timestamp": "T+870.841s",
+    "source": {
+      "ip": "192.168.10.8",
+      "port": 18785
+    },
+    "destination": {
+      "ip": "205.174.165.73",
+      "port": 443,
+      "protocol": "TCP",
+      "service": "https"
+    },
+    "attack_type": "Infiltration",
+    "confidence_score": 0.9974,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0015
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      },
+      {
+        "class": "Botnet",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "CRITICAL",
+    "mitre_attack": {
+      "technique_id": "T1041",
+      "technique_name": "Exfiltration Over C2 Channel",
+      "tactic": "Exfiltration",
+      "technique_confidence": 0.5498
+    },
+    "incident_similarity": 0.9746,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "Infiltration",
+          "confidence": 0.916,
+          "attack_probability": 0.916
+        },
+        "agent2_anomaly": {
+          "score": -0.3633,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.4686,
+          "temporal_anomaly_flag": false
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector"
+        ],
+        "consensus_score": 0.5676
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Total Backward Packets",
+          "z_score": 2.938,
+          "direction": "above",
+          "raw_value": 460.0
+        },
+        {
+          "feature": "Total Fwd Packets",
+          "z_score": 2.359,
+          "direction": "above",
+          "raw_value": 159.0
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "z_score": 2.335,
+          "direction": "above",
+          "raw_value": 123031.0
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": 2.033,
+          "direction": "above",
+          "raw_value": 405192.0
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "z_score": 1.395,
+          "direction": "above",
+          "raw_value": 773.7771
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 15.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 6.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 2.0,
+          "robust_z": 8.109
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 0.5,
+        "t_src_anomaly_ratio": 0.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1041",
+          "title": "Exfiltration Over C2 Channel",
+          "kind": "attack-technique",
+          "score": 0.2346
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.1892
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1876
+        },
+        {
+          "doc_id": "T1570",
+          "title": "Lateral Tool Transfer",
+          "kind": "attack-technique",
+          "score": 0.1712
+        },
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.1605
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-003981",
+          "label": "Infiltration",
+          "resolution": "Quarantined endpoint via EDR, blocked lateral SMB/RDP and hunted for persistence.",
+          "similarity": 0.9746
+        },
+        {
+          "incident_id": "INC-003468",
+          "label": "Infiltration",
+          "resolution": "Quarantined endpoint via EDR, blocked lateral SMB/RDP and hunted for persistence.",
+          "similarity": 0.96
+        },
+        {
+          "incident_id": "INC-003605",
+          "label": "Infiltration",
+          "resolution": "Isolated compromised host, reset domain credentials and performed full forensic triage.",
+          "similarity": 0.9522
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2017-0144",
+          "title": "Microsoft SMBv1 remote code execution (EternalBlue)"
+        },
+        {
+          "cve_id": "CVE-2019-0708",
+          "title": "Remote Desktop Services remote code execution (BlueKeep)"
+        }
+      ]
+    },
+    "explanation": "Why Infiltration? Total Backward Packets, Total Fwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1041 Exfiltration Over C2 Channel. 1 of 3 detection agents concur (signature match), and the closest historical incident (Infiltration, similarity 0.97) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 192.168.10.8:18785 -> 205.174.165.73:443/TCP (https). Signature agent: Infiltration (p=0.92); anomaly agent: Normal (score=-0.36); behavioural agent: drift=0.47. Divergent features: Total Backward Packets above baseline (z=+2.9), Total Fwd Packets above baseline (z=+2.4), Total Length of Fwd Packets above baseline (z=+2.3). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'bidirectional traffic large responses. many forward packets. large request payload. large data transfer exfiltration. many distributed sourc': T1041 Exfiltration Over C2 Channel (0.23), T1498.001 Network Denial of Service: Direct Network Flood (0.19), T1583.005 Acquire Infrastructure: Botnet (0.19).",
+      "Incident memory: 7/7 nearest historical incidents are Infiltration; closest INC-003981 (Infiltration, cosine=0.975) was resolved by: Quarantined endpoint via EDR, blocked lateral SMB/RDP and hunted for persistence.",
+      "Cross-agent consistency: 1/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: Infiltration (p=1.00) mapped to ATT&CK T1041 Exfiltration Over C2 Channel [Exfiltration]."
+    ],
+    "recommended_response": "Quarantined endpoint via EDR, blocked lateral SMB/RDP and hunted for persistence.",
+    "reasoner": "structured-cot",
+    "ground_truth": "Infiltration"
+  },
+  {
+    "alert_id": "ALERT-000007",
+    "flow_id": "192.168.10.14-205.174.165.73-39798-8080-TCP",
+    "timestamp": "T+647.240s",
+    "source": {
+      "ip": "192.168.10.14",
+      "port": 39798
+    },
+    "destination": {
+      "ip": "205.174.165.73",
+      "port": 8080,
+      "protocol": "TCP",
+      "service": "http-alt"
+    },
+    "attack_type": "Botnet",
+    "confidence_score": 0.9979,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0009
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0003
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1571",
+      "technique_name": "Non-Standard Port",
+      "tactic": "Command and Control",
+      "technique_confidence": 0.5797
+    },
+    "incident_similarity": 0.9965,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "Botnet",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": -0.3477,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5023,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.6095
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Service_http-alt",
+          "z_score": 3.438,
+          "direction": "above",
+          "raw_value": "http-alt"
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -1.557,
+          "direction": "below",
+          "raw_value": 192.0
+        },
+        {
+          "feature": "Total Backward Packets",
+          "z_score": -1.233,
+          "direction": "below",
+          "raw_value": 2.0
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -1.088,
+          "direction": "below",
+          "raw_value": 95.8969
+        },
+        {
+          "feature": "Down/Up Ratio",
+          "z_score": -1.076,
+          "direction": "below",
+          "raw_value": 0.5
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 12.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 6.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 11.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1571",
+          "title": "Non-Standard Port",
+          "kind": "attack-technique",
+          "score": 0.3596
+        },
+        {
+          "doc_id": "T1219",
+          "title": "Remote Access Software",
+          "kind": "attack-technique",
+          "score": 0.238
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2126
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1945
+        },
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.1598
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-005608",
+          "label": "Botnet",
+          "resolution": "Sinkholed C2 domain, blocked C2 IP and re-imaged infected hosts.",
+          "similarity": 0.9965
+        },
+        {
+          "incident_id": "INC-003992",
+          "label": "Botnet",
+          "resolution": "Blocked beaconing to C2 server on 8080 and remediated infected endpoints via EDR.",
+          "similarity": 0.9961
+        },
+        {
+          "incident_id": "INC-009917",
+          "label": "Botnet",
+          "resolution": "Blocked beaconing to C2 server on 8080 and remediated infected endpoints via EDR.",
+          "similarity": 0.9952
+        }
+      ],
+      "related_cves": []
+    },
+    "explanation": "Why Botnet? Service_http-alt, Total Length of Bwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1571 Non-Standard Port. 2 of 3 detection agents concur (signature match), and the closest historical incident (Botnet, similarity 1.00) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 192.168.10.14:39798 -> 205.174.165.73:8080/TCP (http-alt). Signature agent: Botnet (p=1.00); anomaly agent: Normal (score=-0.35); behavioural agent: drift=0.50 [temporal anomaly]. Divergent features: Service_http-alt above baseline (z=+3.4), Total Length of Bwd Packets below baseline (z=-1.6), Total Backward Packets below baseline (z=-1.2). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'non-standard port command and control. tiny packets no response. repeated connection attempts same service password guessing. destination re': T1571 Non-Standard Port (0.36), T1219 Remote Access Software (0.24), T1498.001 Network Denial of Service: Direct Network Flood (0.21).",
+      "Incident memory: 7/7 nearest historical incidents are Botnet; closest INC-005608 (Botnet, cosine=0.997) was resolved by: Sinkholed C2 domain, blocked C2 IP and re-imaged infected hosts.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: Botnet (p=1.00) mapped to ATT&CK T1571 Non-Standard Port [Command and Control]."
+    ],
+    "recommended_response": "Sinkholed C2 domain, blocked C2 IP and re-imaged infected hosts.",
+    "reasoner": "structured-cot",
+    "ground_truth": "Botnet"
+  },
+  {
+    "alert_id": "ALERT-000008",
+    "flow_id": "172.16.0.1-192.168.10.50-50376-80-TCP",
+    "timestamp": "T+2412.068s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 50376
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "DoS",
+    "confidence_score": 0.9976,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.001
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0003
+      },
+      {
+        "class": "BruteForce",
+        "probability": 0.0003
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1499.002",
+      "technique_name": "Endpoint Denial of Service: Service Exhaustion Flood",
+      "tactic": "Impact",
+      "technique_confidence": 0.6253
+    },
+    "incident_similarity": 0.9973,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "DoS",
+          "confidence": 0.992,
+          "attack_probability": 0.992
+        },
+        "agent2_anomaly": {
+          "score": 0.5855,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5144,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.7664
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -4.006,
+          "direction": "below",
+          "raw_value": 0.4611
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -3.702,
+          "direction": "below",
+          "raw_value": 1.0
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "z_score": -3.399,
+          "direction": "below",
+          "raw_value": 0.4739
+        },
+        {
+          "feature": "Average Packet Size",
+          "z_score": -2.704,
+          "direction": "below",
+          "raw_value": 16.2211
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "z_score": 2.63,
+          "direction": "above",
+          "raw_value": 39932676.6667
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 210.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 22.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 209.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.4857
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.3097
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2411
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.229
+        },
+        {
+          "doc_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris",
+          "kind": "cve",
+          "score": 0.1985
+        },
+        {
+          "doc_id": "T1499",
+          "title": "Endpoint Denial of Service",
+          "kind": "attack-technique",
+          "score": 0.1944
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-011483",
+          "label": "DoS",
+          "resolution": "Rate-limited offending source at WAF and enabled HTTP flood protection on the web tier.",
+          "similarity": 0.9973
+        },
+        {
+          "incident_id": "INC-011267",
+          "label": "DoS",
+          "resolution": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+          "similarity": 0.9969
+        },
+        {
+          "incident_id": "INC-011310",
+          "label": "DoS",
+          "resolution": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+          "similarity": 0.996
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris"
+        }
+      ]
+    },
+    "explanation": "Why DoS? Bwd Packet Length Mean, Total Length of Bwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1499.002 Endpoint Denial of Service: Service Exhaustion Flood. 3 of 3 detection agents concur (signature match), and the closest historical incident (DoS, similarity 1.00) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:50376 -> 192.168.10.50:80/TCP (http). Signature agent: DoS (p=0.99); anomaly agent: Abnormal (score=+0.59); behavioural agent: drift=0.51 [temporal anomaly]. Divergent features: Bwd Packet Length Mean below baseline (z=-4.0), Total Length of Bwd Packets below baseline (z=-3.7), Flow Bytes/s below baseline (z=-3.4). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets no response. low byte rate slow rate connection. tiny packets. idle keep-alive slow rate connection. repeated con': T1499.003 Endpoint Denial of Service: Application Exhaustion Flood (0.31), T1498.001 Network Denial of Service: Direct Network Flood (0.24), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.23).",
+      "Incident memory: 7/7 nearest historical incidents are DoS; closest INC-011483 (DoS, cosine=0.997) was resolved by: Rate-limited offending source at WAF and enabled HTTP flood protection on the web tier.",
+      "Cross-agent consistency: 3/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: DoS (p=1.00) mapped to ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood [Impact]."
+    ],
+    "recommended_response": "Rate-limited offending source at WAF and enabled HTTP flood protection on the web tier.",
+    "reasoner": "structured-cot",
+    "ground_truth": "DoS"
+  },
+  {
+    "alert_id": "ALERT-000009",
+    "flow_id": "176.149.64.107-192.168.10.50-1663-80-TCP",
+    "timestamp": "T+2541.287s",
+    "source": {
+      "ip": "176.149.64.107",
+      "port": 1663
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "DDoS",
+    "confidence_score": 0.9973,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0009
+      },
+      {
+        "class": "PortScan",
+        "probability": 0.0005
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0004
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1498.001",
+      "technique_name": "Network Denial of Service: Direct Network Flood",
+      "tactic": "Impact",
+      "technique_confidence": 0.7294
+    },
+    "incident_similarity": 0.9854,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "DDoS",
+          "confidence": 0.996,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.6901,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.4992,
+          "temporal_anomaly_flag": false
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector"
+        ],
+        "consensus_score": 0.7814
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -4.269,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -4.027,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Flow Packets/s",
+          "z_score": 3.166,
+          "direction": "above",
+          "raw_value": 209342.5606
+        },
+        {
+          "feature": "Flow IAT Std",
+          "z_score": -3.025,
+          "direction": "below",
+          "raw_value": 2.076
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "z_score": -2.893,
+          "direction": "below",
+          "raw_value": 4.8167
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 696.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 244.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 562.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 1.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.3219
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2861
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.2068
+        },
+        {
+          "doc_id": "T1498",
+          "title": "Network Denial of Service",
+          "kind": "attack-technique",
+          "score": 0.1874
+        },
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.1797
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-005569",
+          "label": "DDoS",
+          "resolution": "Diverted traffic to scrubbing centre via BGP; enabled per-source rate limiting at the edge.",
+          "similarity": 0.9854
+        },
+        {
+          "incident_id": "INC-005445",
+          "label": "DDoS",
+          "resolution": "Activated upstream DDoS scrubbing and SYN cookies; geo-filtered botnet sources.",
+          "similarity": 0.9844
+        },
+        {
+          "incident_id": "INC-005534",
+          "label": "DDoS",
+          "resolution": "Diverted traffic to scrubbing centre via BGP; enabled per-source rate limiting at the edge.",
+          "similarity": 0.9824
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2023-44487",
+          "title": "HTTP/2 Rapid Reset"
+        },
+        {
+          "cve_id": "CVE-2013-5211",
+          "title": "NTP monlist amplification"
+        }
+      ]
+    },
+    "explanation": "Why DDoS? Bwd Packet Length Mean, Total Length of Bwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1498.001 Network Denial of Service: Direct Network Flood. 2 of 3 detection agents concur (signature match), and the closest historical incident (DDoS, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 176.149.64.107:1663 -> 192.168.10.50:80/TCP (http). Signature agent: DDoS (p=1.00); anomaly agent: Abnormal (score=+0.69); behavioural agent: drift=0.50. Divergent features: Bwd Packet Length Mean below baseline (z=-4.3), Total Length of Bwd Packets below baseline (z=-4.0), Flow Packets/s above baseline (z=+3.2). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets no response. high packet rate flood volumetric traffic. regular timing. high packet rate burst. repeated connecti': T1498.001 Network Denial of Service: Direct Network Flood (0.32), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.29), T1583.005 Acquire Infrastructure: Botnet (0.21).",
+      "Incident memory: 7/7 nearest historical incidents are DDoS; closest INC-005569 (DDoS, cosine=0.985) was resolved by: Diverted traffic to scrubbing centre via BGP; enabled per-source rate limiting at the edge.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: DDoS (p=1.00) mapped to ATT&CK T1498.001 Network Denial of Service: Direct Network Flood [Impact]."
+    ],
+    "recommended_response": "Diverted traffic to scrubbing centre via BGP; enabled per-source rate limiting at the edge.",
+    "reasoner": "structured-cot",
+    "ground_truth": "DDoS"
+  },
+  {
+    "alert_id": "ALERT-000010",
+    "flow_id": "172.16.0.1-192.168.10.50-32381-7805-TCP",
+    "timestamp": "T+1438.128s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 32381
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 7805,
+      "protocol": "TCP",
+      "service": "other"
+    },
+    "attack_type": "PortScan",
+    "confidence_score": 0.9973,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0007
+      },
+      {
+        "class": "DoS",
+        "probability": 0.0007
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0005
+      }
+    ],
+    "severity": "LOW",
+    "mitre_attack": {
+      "technique_id": "T1046",
+      "technique_name": "Network Service Discovery",
+      "tactic": "Discovery",
+      "technique_confidence": 0.6587
+    },
+    "incident_similarity": 0.9892,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "PortScan",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.7669,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5056,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.7964
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Average Packet Size",
+          "z_score": -4.954,
+          "direction": "below",
+          "raw_value": 0.3119
+        },
+        {
+          "feature": "Service_other",
+          "z_score": 4.879,
+          "direction": "above",
+          "raw_value": "other"
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "z_score": -4.321,
+          "direction": "below",
+          "raw_value": 0.3119
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -4.269,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -4.027,
+          "direction": "below",
+          "raw_value": 0.0
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 143.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 108.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_src_rst_ratio",
+          "description": "share of the source's flows terminated by RST",
+          "value": 0.8346,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 1.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2659
+        },
+        {
+          "doc_id": "T1046",
+          "title": "Network Service Discovery",
+          "kind": "attack-technique",
+          "score": 0.199
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1829
+        },
+        {
+          "doc_id": "T1059",
+          "title": "Command and Scripting Interpreter",
+          "kind": "attack-technique",
+          "score": 0.1245
+        },
+        {
+          "doc_id": "T1595.001",
+          "title": "Active Scanning: Scanning IP Blocks",
+          "kind": "attack-technique",
+          "score": 0.0911
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-006492",
+          "label": "PortScan",
+          "resolution": "Blocked scanning source at the firewall and verified no exposed unintended services.",
+          "similarity": 0.9892
+        },
+        {
+          "incident_id": "INC-001959",
+          "label": "PortScan",
+          "resolution": "Blocked scanning source at the firewall and verified no exposed unintended services.",
+          "similarity": 0.9881
+        },
+        {
+          "incident_id": "INC-006522",
+          "label": "PortScan",
+          "resolution": "Blocked scanning source at the firewall and verified no exposed unintended services.",
+          "similarity": 0.9816
+        }
+      ],
+      "related_cves": []
+    },
+    "explanation": "Why PortScan? Average Packet Size, Service_other, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1046 Network Service Discovery. 3 of 3 detection agents concur (signature match), and the closest historical incident (PortScan, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:32381 -> 192.168.10.50:7805/TCP (other). Signature agent: PortScan (p=1.00); anomaly agent: Abnormal (score=+0.77); behavioural agent: drift=0.51 [temporal anomaly]. Divergent features: Average Packet Size below baseline (z=-5.0), Service_other above baseline (z=+4.9), Fwd Packet Length Mean below baseline (z=-4.3). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. uncommon port. tiny packets. tiny packets. tiny packets no response. rejected connections closed ports. destination receiving ': T1498.001 Network Denial of Service: Direct Network Flood (0.27), T1046 Network Service Discovery (0.20), T1583.005 Acquire Infrastructure: Botnet (0.18).",
+      "Incident memory: 7/7 nearest historical incidents are PortScan; closest INC-006492 (PortScan, cosine=0.989) was resolved by: Blocked scanning source at the firewall and verified no exposed unintended services.",
+      "Cross-agent consistency: 3/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: PortScan (p=1.00) mapped to ATT&CK T1046 Network Service Discovery [Discovery]."
+    ],
+    "recommended_response": "Blocked scanning source at the firewall and verified no exposed unintended services.",
+    "reasoner": "structured-cot",
+    "ground_truth": "PortScan"
+  },
+  {
+    "alert_id": "ALERT-000011",
+    "flow_id": "172.16.0.1-192.168.10.51-3107-21-TCP",
+    "timestamp": "T+1623.983s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 3107
+    },
+    "destination": {
+      "ip": "192.168.10.51",
+      "port": 21,
+      "protocol": "TCP",
+      "service": "ftp"
+    },
+    "attack_type": "BruteForce",
+    "confidence_score": 0.9981,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0007
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "MEDIUM",
+    "mitre_attack": {
+      "technique_id": "T1110.001",
+      "technique_name": "Brute Force: Password Guessing",
+      "tactic": "Credential Access",
+      "technique_confidence": 0.8494
+    },
+    "incident_similarity": 0.9972,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "BruteForce",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": -0.2563,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5094,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.6271
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Average Packet Size",
+          "z_score": -2.543,
+          "direction": "below",
+          "raw_value": 19.6893
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "z_score": -2.503,
+          "direction": "below",
+          "raw_value": 8.988
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "z_score": -1.881,
+          "direction": "below",
+          "raw_value": 98.997
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -1.821,
+          "direction": "below",
+          "raw_value": 32.7687
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "z_score": -1.488,
+          "direction": "below",
+          "raw_value": 99.0
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 61.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 5.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 21.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.0952
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.3839
+        },
+        {
+          "doc_id": "T1110.003",
+          "title": "Brute Force: Password Spraying",
+          "kind": "attack-technique",
+          "score": 0.2681
+        },
+        {
+          "doc_id": "CVE-2018-15473",
+          "title": "OpenSSH username enumeration",
+          "kind": "cve",
+          "score": 0.2574
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2383
+        },
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2017
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-007716",
+          "label": "BruteForce",
+          "resolution": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+          "similarity": 0.9972
+        },
+        {
+          "incident_id": "INC-008357",
+          "label": "BruteForce",
+          "resolution": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+          "similarity": 0.9941
+        },
+        {
+          "incident_id": "INC-008076",
+          "label": "BruteForce",
+          "resolution": "Disabled password authentication for SSH, rotated credentials and blocked source.",
+          "similarity": 0.9936
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2018-15473",
+          "title": "OpenSSH username enumeration"
+        }
+      ]
+    },
+    "explanation": "Why BruteForce? Average Packet Size, Fwd Packet Length Mean, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1110.001 Brute Force: Password Guessing. 2 of 3 detection agents concur (signature match), and the closest historical incident (BruteForce, similarity 1.00) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:3107 -> 192.168.10.51:21/TCP (ftp). Signature agent: BruteForce (p=1.00); anomaly agent: Normal (score=-0.26); behavioural agent: drift=0.51 [temporal anomaly]. Divergent features: Average Packet Size below baseline (z=-2.5), Fwd Packet Length Mean below baseline (z=-2.5), Flow Bytes/s below baseline (z=-1.9). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets. low byte rate slow rate connection. tiny packets. repeated connection attempts same service password guessing. d': T1110.001 Brute Force: Password Guessing (0.38), T1110.003 Brute Force: Password Spraying (0.27), CVE-2018-15473 OpenSSH username enumeration (0.26).",
+      "Incident memory: 7/7 nearest historical incidents are BruteForce; closest INC-007716 (BruteForce, cosine=0.997) was resolved by: Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: BruteForce (p=1.00) mapped to ATT&CK T1110.001 Brute Force: Password Guessing [Credential Access]."
+    ],
+    "recommended_response": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+    "reasoner": "structured-cot",
+    "ground_truth": "BruteForce"
+  },
+  {
+    "alert_id": "ALERT-000012",
+    "flow_id": "172.16.0.1-192.168.10.50-13286-80-TCP",
+    "timestamp": "T+1709.942s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 13286
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "WebAttack",
+    "confidence_score": 0.9976,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0008
+      },
+      {
+        "class": "DoS",
+        "probability": 0.0004
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0003
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "tactic": "Initial Access",
+      "technique_confidence": 0.4792
+    },
+    "incident_similarity": 0.9796,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "WebAttack",
+          "confidence": 0.932,
+          "attack_probability": 0.932
+        },
+        "agent2_anomaly": {
+          "score": -0.1199,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.511,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.6277
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Flow IAT Std",
+          "z_score": 1.887,
+          "direction": "above",
+          "raw_value": 6487043.9827
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "z_score": -1.877,
+          "direction": "below",
+          "raw_value": 100.1437
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "z_score": 1.862,
+          "direction": "above",
+          "raw_value": 4468825.7778
+        },
+        {
+          "feature": "Active Mean",
+          "z_score": 1.847,
+          "direction": "above",
+          "raw_value": 21439579.835
+        },
+        {
+          "feature": "Idle Mean",
+          "z_score": 1.64,
+          "direction": "above",
+          "raw_value": 18779852.165
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 68.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 25.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 68.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.05
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.295
+        },
+        {
+          "doc_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris",
+          "kind": "cve",
+          "score": 0.2476
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.1686
+        },
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.1612
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.1577
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-008057",
+          "label": "WebAttack",
+          "resolution": "Deployed WAF virtual patch for injection payloads and patched vulnerable web application.",
+          "similarity": 0.9796
+        },
+        {
+          "incident_id": "INC-018116",
+          "label": "WebAttack",
+          "resolution": "Deployed WAF virtual patch for injection payloads and patched vulnerable web application.",
+          "similarity": 0.975
+        },
+        {
+          "incident_id": "INC-007714",
+          "label": "WebAttack",
+          "resolution": "Sanitised input handling, blocked source IP and reviewed web logs for compromise.",
+          "similarity": 0.9728
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2021-44228",
+          "title": "Apache Log4j2 JNDI remote code execution (Log4Shell)"
+        },
+        {
+          "cve_id": "CVE-2014-6271",
+          "title": "GNU Bash environment variable injection (Shellshock)"
+        }
+      ]
+    },
+    "explanation": "Why WebAttack? Flow IAT Std, Flow Bytes/s, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1190 Exploit Public-Facing Application. 2 of 3 detection agents concur (signature match), and the closest historical incident (WebAttack, similarity 0.98) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:13286 -> 192.168.10.50:80/TCP (http). Signature agent: WebAttack (p=0.93); anomaly agent: Normal (score=-0.12); behavioural agent: drift=0.51 [temporal anomaly]. Divergent features: Flow IAT Std above baseline (z=+1.9), Flow Bytes/s below baseline (z=-1.9), Flow IAT Mean above baseline (z=+1.9). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'irregular timing bursts. low byte rate slow rate connection. idle keep-alive slow rate connection. long active periods. idle keep-alive slow': T1499.003 Endpoint Denial of Service: Application Exhaustion Flood (0.29), CVE-2007-6750 Apache HTTP Server slowloris (0.25), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.17).",
+      "Incident memory: 7/7 nearest historical incidents are WebAttack; closest INC-008057 (WebAttack, cosine=0.980) was resolved by: Deployed WAF virtual patch for injection payloads and patched vulnerable web application.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: WebAttack (p=1.00) mapped to ATT&CK T1190 Exploit Public-Facing Application [Initial Access]."
+    ],
+    "recommended_response": "Deployed WAF virtual patch for injection payloads and patched vulnerable web application.",
+    "reasoner": "structured-cot",
+    "ground_truth": "WebAttack"
+  },
+  {
+    "alert_id": "ALERT-000013",
+    "flow_id": "192.168.10.8-192.168.10.11-16948-4444-TCP",
+    "timestamp": "T+640.537s",
+    "source": {
+      "ip": "192.168.10.8",
+      "port": 16948
+    },
+    "destination": {
+      "ip": "192.168.10.11",
+      "port": 4444,
+      "protocol": "TCP",
+      "service": "other"
+    },
+    "attack_type": "Infiltration",
+    "confidence_score": 0.9961,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0028
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      },
+      {
+        "class": "Botnet",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "CRITICAL",
+    "mitre_attack": {
+      "technique_id": "T1498.001",
+      "technique_name": "Network Denial of Service: Direct Network Flood",
+      "tactic": "Impact",
+      "technique_confidence": 0.4001
+    },
+    "incident_similarity": 0.9605,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "Infiltration",
+          "confidence": 0.684,
+          "attack_probability": 0.684
+        },
+        "agent2_anomaly": {
+          "score": 0.2064,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.3362,
+          "temporal_anomaly_flag": false
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector"
+        ],
+        "consensus_score": 0.5412
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Service_other",
+          "z_score": 4.879,
+          "direction": "above",
+          "raw_value": "other"
+        },
+        {
+          "feature": "Total Fwd Packets",
+          "z_score": 3.084,
+          "direction": "above",
+          "raw_value": 359.0
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "z_score": 2.692,
+          "direction": "above",
+          "raw_value": 238861.0
+        },
+        {
+          "feature": "Total Backward Packets",
+          "z_score": 2.427,
+          "direction": "above",
+          "raw_value": 248.0
+        },
+        {
+          "feature": "Idle Mean",
+          "z_score": 2.242,
+          "direction": "above",
+          "raw_value": 126076448.2553
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 2.0,
+          "robust_z": 8.109
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 2.0,
+          "robust_z": 8.109
+        },
+        {
+          "feature": "t_src_rst_ratio",
+          "description": "share of the source's flows terminated by RST",
+          "value": 0.2,
+          "robust_z": 3.646
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 0.5,
+        "t_src_anomaly_ratio": 0.5
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.1954
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1835
+        },
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.1615
+        },
+        {
+          "doc_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris",
+          "kind": "cve",
+          "score": 0.1533
+        },
+        {
+          "doc_id": "T1021.001",
+          "title": "Remote Services: Remote Desktop Protocol",
+          "kind": "attack-technique",
+          "score": 0.1294
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-004591",
+          "label": "Infiltration",
+          "resolution": "Isolated compromised host, reset domain credentials and performed full forensic triage.",
+          "similarity": 0.9605
+        },
+        {
+          "incident_id": "INC-006534",
+          "label": "Infiltration",
+          "resolution": "Isolated compromised host, reset domain credentials and performed full forensic triage.",
+          "similarity": 0.9526
+        },
+        {
+          "incident_id": "INC-004292",
+          "label": "Infiltration",
+          "resolution": "Quarantined endpoint via EDR, blocked lateral SMB/RDP and hunted for persistence.",
+          "similarity": 0.948
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2017-0144",
+          "title": "Microsoft SMBv1 remote code execution (EternalBlue)"
+        },
+        {
+          "cve_id": "CVE-2019-0708",
+          "title": "Remote Desktop Services remote code execution (BlueKeep)"
+        }
+      ]
+    },
+    "explanation": "Why Infiltration? Service_other, Total Fwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1498.001 Network Denial of Service: Direct Network Flood. 2 of 3 detection agents concur (signature match), and the closest historical incident (Infiltration, similarity 0.96) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 192.168.10.8:16948 -> 192.168.10.11:4444/TCP (other). Signature agent: Infiltration (p=0.68); anomaly agent: Abnormal (score=+0.21); behavioural agent: drift=0.34. Divergent features: Service_other above baseline (z=+4.9), Total Fwd Packets above baseline (z=+3.1), Total Length of Fwd Packets above baseline (z=+2.7). Temporal deviations: connections received by the destination host (z=+8.1), distinct sources hitting the destination host (z=+8.1).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'uncommon port. many forward packets. large request payload. bidirectional traffic large responses. idle keep-alive slow rate connection. man': T1498.001 Network Denial of Service: Direct Network Flood (0.20), T1583.005 Acquire Infrastructure: Botnet (0.18), T1499.003 Endpoint Denial of Service: Application Exhaustion Flood (0.16).",
+      "Incident memory: 6/7 nearest historical incidents are Infiltration; closest INC-004591 (Infiltration, cosine=0.961) was resolved by: Isolated compromised host, reset domain credentials and performed full forensic triage.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: Infiltration (p=1.00) mapped to ATT&CK T1498.001 Network Denial of Service: Direct Network Flood [Impact]."
+    ],
+    "recommended_response": "Isolated compromised host, reset domain credentials and performed full forensic triage.",
+    "reasoner": "structured-cot",
+    "ground_truth": "Infiltration"
+  },
+  {
+    "alert_id": "ALERT-000014",
+    "flow_id": "192.168.10.17-205.174.165.73-64182-8080-TCP",
+    "timestamp": "T+1090.800s",
+    "source": {
+      "ip": "192.168.10.17",
+      "port": 64182
+    },
+    "destination": {
+      "ip": "205.174.165.73",
+      "port": 8080,
+      "protocol": "TCP",
+      "service": "http-alt"
+    },
+    "attack_type": "Botnet",
+    "confidence_score": 0.9979,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0009
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0003
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1571",
+      "technique_name": "Non-Standard Port",
+      "tactic": "Command and Control",
+      "technique_confidence": 0.5798
+    },
+    "incident_similarity": 0.9948,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "Botnet",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": -0.3904,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5025,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.6024
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Service_http-alt",
+          "z_score": 3.438,
+          "direction": "above",
+          "raw_value": "http-alt"
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -1.214,
+          "direction": "below",
+          "raw_value": 400.0
+        },
+        {
+          "feature": "Total Backward Packets",
+          "z_score": -0.995,
+          "direction": "below",
+          "raw_value": 3.0
+        },
+        {
+          "feature": "Flow Duration",
+          "z_score": -0.935,
+          "direction": "below",
+          "raw_value": 28141.0
+        },
+        {
+          "feature": "PSH Flag Count",
+          "z_score": 0.93,
+          "direction": "above",
+          "raw_value": 1.0
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 17.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 6.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 12.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1571",
+          "title": "Non-Standard Port",
+          "kind": "attack-technique",
+          "score": 0.3751
+        },
+        {
+          "doc_id": "T1219",
+          "title": "Remote Access Software",
+          "kind": "attack-technique",
+          "score": 0.2482
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.2029
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.1878
+        },
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.1667
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-002746",
+          "label": "Botnet",
+          "resolution": "Sinkholed C2 domain, blocked C2 IP and re-imaged infected hosts.",
+          "similarity": 0.9948
+        },
+        {
+          "incident_id": "INC-013262",
+          "label": "Botnet",
+          "resolution": "Blocked beaconing to C2 server on 8080 and remediated infected endpoints via EDR.",
+          "similarity": 0.9945
+        },
+        {
+          "incident_id": "INC-003253",
+          "label": "Botnet",
+          "resolution": "Sinkholed C2 domain, blocked C2 IP and re-imaged infected hosts.",
+          "similarity": 0.9944
+        }
+      ],
+      "related_cves": []
+    },
+    "explanation": "Why Botnet? Service_http-alt, Total Length of Bwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1571 Non-Standard Port. 2 of 3 detection agents concur (signature match), and the closest historical incident (Botnet, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 192.168.10.17:64182 -> 205.174.165.73:8080/TCP (http-alt). Signature agent: Botnet (p=1.00); anomaly agent: Normal (score=-0.39); behavioural agent: drift=0.50 [temporal anomaly]. Divergent features: Service_http-alt above baseline (z=+3.4), Total Length of Bwd Packets below baseline (z=-1.2), Total Backward Packets below baseline (z=-1.0). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'non-standard port command and control. repeated connection attempts same service password guessing. destination receiving flood of connectio': T1571 Non-Standard Port (0.38), T1219 Remote Access Software (0.25), T1583.005 Acquire Infrastructure: Botnet (0.20).",
+      "Incident memory: 7/7 nearest historical incidents are Botnet; closest INC-002746 (Botnet, cosine=0.995) was resolved by: Sinkholed C2 domain, blocked C2 IP and re-imaged infected hosts.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: Botnet (p=1.00) mapped to ATT&CK T1571 Non-Standard Port [Command and Control]."
+    ],
+    "recommended_response": "Sinkholed C2 domain, blocked C2 IP and re-imaged infected hosts.",
+    "reasoner": "structured-cot",
+    "ground_truth": "Botnet"
+  },
+  {
+    "alert_id": "ALERT-000015",
+    "flow_id": "172.16.0.1-192.168.10.50-13163-80-TCP",
+    "timestamp": "T+2511.465s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 13163
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "DoS",
+    "confidence_score": 0.9976,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0008
+      },
+      {
+        "class": "BruteForce",
+        "probability": 0.0003
+      },
+      {
+        "class": "PortScan",
+        "probability": 0.0003
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1499.002",
+      "technique_name": "Endpoint Denial of Service: Service Exhaustion Flood",
+      "tactic": "Impact",
+      "technique_confidence": 0.6254
+    },
+    "incident_similarity": 0.9979,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "DoS",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.5268,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5342,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.7659
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -4.039,
+          "direction": "below",
+          "raw_value": 0.3928
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -4.027,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "z_score": -3.194,
+          "direction": "below",
+          "raw_value": 1.604
+        },
+        {
+          "feature": "Average Packet Size",
+          "z_score": -2.539,
+          "direction": "below",
+          "raw_value": 19.785
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "z_score": 2.272,
+          "direction": "above",
+          "raw_value": 14390384.3333
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 286.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 30.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 280.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 0.9733,
+        "t_src_anomaly_ratio": 0.64
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.3097
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2411
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.229
+        },
+        {
+          "doc_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris",
+          "kind": "cve",
+          "score": 0.1985
+        },
+        {
+          "doc_id": "T1499",
+          "title": "Endpoint Denial of Service",
+          "kind": "attack-technique",
+          "score": 0.1944
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-012629",
+          "label": "DoS",
+          "resolution": "Rate-limited offending source at WAF and enabled HTTP flood protection on the web tier.",
+          "similarity": 0.9979
+        },
+        {
+          "incident_id": "INC-012655",
+          "label": "DoS",
+          "resolution": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+          "similarity": 0.9933
+        },
+        {
+          "incident_id": "INC-012393",
+          "label": "DoS",
+          "resolution": "Rate-limited offending source at WAF and enabled HTTP flood protection on the web tier.",
+          "similarity": 0.9911
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris"
+        }
+      ]
+    },
+    "explanation": "Why DoS? Bwd Packet Length Mean, Total Length of Bwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1499.002 Endpoint Denial of Service: Service Exhaustion Flood. 3 of 3 detection agents concur (signature match), and the closest historical incident (DoS, similarity 1.00) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:13163 -> 192.168.10.50:80/TCP (http). Signature agent: DoS (p=1.00); anomaly agent: Abnormal (score=+0.53); behavioural agent: drift=0.53 [temporal anomaly]. Divergent features: Bwd Packet Length Mean below baseline (z=-4.0), Total Length of Bwd Packets below baseline (z=-4.0), Flow Bytes/s below baseline (z=-3.2). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets no response. low byte rate slow rate connection. tiny packets. idle keep-alive slow rate connection. repeated con': T1499.003 Endpoint Denial of Service: Application Exhaustion Flood (0.31), T1498.001 Network Denial of Service: Direct Network Flood (0.24), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.23).",
+      "Incident memory: 7/7 nearest historical incidents are DoS; closest INC-012629 (DoS, cosine=0.998) was resolved by: Rate-limited offending source at WAF and enabled HTTP flood protection on the web tier.",
+      "Cross-agent consistency: 3/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: DoS (p=1.00) mapped to ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood [Impact]."
+    ],
+    "recommended_response": "Rate-limited offending source at WAF and enabled HTTP flood protection on the web tier.",
+    "reasoner": "structured-cot",
+    "ground_truth": "DoS"
+  },
+  {
+    "alert_id": "ALERT-000016",
+    "flow_id": "181.159.245.185-192.168.10.50-19017-80-TCP",
+    "timestamp": "T+2582.610s",
+    "source": {
+      "ip": "181.159.245.185",
+      "port": 19017
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "DDoS",
+    "confidence_score": 0.9971,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0009
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0006
+      },
+      {
+        "class": "PortScan",
+        "probability": 0.0006
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1498.001",
+      "technique_name": "Network Denial of Service: Direct Network Flood",
+      "tactic": "Impact",
+      "technique_confidence": 0.7294
+    },
+    "incident_similarity": 0.9883,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "DDoS",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.6877,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5001,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.7813
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -4.269,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -4.027,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Flow IAT Std",
+          "z_score": -3.108,
+          "direction": "below",
+          "raw_value": 1.4078
+        },
+        {
+          "feature": "Flow Packets/s",
+          "z_score": 3.078,
+          "direction": "above",
+          "raw_value": 166748.6473
+        },
+        {
+          "feature": "Total Fwd Packets",
+          "z_score": 3.033,
+          "direction": "above",
+          "raw_value": 339.0
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 1013.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 278.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 745.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 1.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.3037
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.302
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.212
+        },
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.1683
+        },
+        {
+          "doc_id": "T1498",
+          "title": "Network Denial of Service",
+          "kind": "attack-technique",
+          "score": 0.1505
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-005333",
+          "label": "DDoS",
+          "resolution": "Activated upstream DDoS scrubbing and SYN cookies; geo-filtered botnet sources.",
+          "similarity": 0.9883
+        },
+        {
+          "incident_id": "INC-005370",
+          "label": "DDoS",
+          "resolution": "Activated upstream DDoS scrubbing and SYN cookies; geo-filtered botnet sources.",
+          "similarity": 0.9877
+        },
+        {
+          "incident_id": "INC-013839",
+          "label": "DDoS",
+          "resolution": "Activated upstream DDoS scrubbing and SYN cookies; geo-filtered botnet sources.",
+          "similarity": 0.9845
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2023-44487",
+          "title": "HTTP/2 Rapid Reset"
+        },
+        {
+          "cve_id": "CVE-2013-5211",
+          "title": "NTP monlist amplification"
+        }
+      ]
+    },
+    "explanation": "Why DDoS? Bwd Packet Length Mean, Total Length of Bwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1498.001 Network Denial of Service: Direct Network Flood. 3 of 3 detection agents concur (signature match), and the closest historical incident (DDoS, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 181.159.245.185:19017 -> 192.168.10.50:80/TCP (http). Signature agent: DDoS (p=1.00); anomaly agent: Abnormal (score=+0.69); behavioural agent: drift=0.50 [temporal anomaly]. Divergent features: Bwd Packet Length Mean below baseline (z=-4.3), Total Length of Bwd Packets below baseline (z=-4.0), Flow IAT Std below baseline (z=-3.1). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets no response. regular timing. high packet rate flood volumetric traffic. many forward packets. repeated connection': T1498.001 Network Denial of Service: Direct Network Flood (0.30), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.30), T1583.005 Acquire Infrastructure: Botnet (0.21).",
+      "Incident memory: 7/7 nearest historical incidents are DDoS; closest INC-005333 (DDoS, cosine=0.988) was resolved by: Activated upstream DDoS scrubbing and SYN cookies; geo-filtered botnet sources.",
+      "Cross-agent consistency: 3/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: DDoS (p=1.00) mapped to ATT&CK T1498.001 Network Denial of Service: Direct Network Flood [Impact]."
+    ],
+    "recommended_response": "Activated upstream DDoS scrubbing and SYN cookies; geo-filtered botnet sources.",
+    "reasoner": "structured-cot",
+    "ground_truth": "DDoS"
+  },
+  {
+    "alert_id": "ALERT-000017",
+    "flow_id": "172.16.0.1-192.168.10.50-41144-4731-TCP",
+    "timestamp": "T+535.325s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 41144
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 4731,
+      "protocol": "TCP",
+      "service": "other"
+    },
+    "attack_type": "PortScan",
+    "confidence_score": 0.9977,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0007
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0005
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "LOW",
+    "mitre_attack": {
+      "technique_id": "T1046",
+      "technique_name": "Network Service Discovery",
+      "tactic": "Discovery",
+      "technique_confidence": 0.6588
+    },
+    "incident_similarity": 0.9755,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "PortScan",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.7554,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5019,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.7932
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Service_other",
+          "z_score": 4.879,
+          "direction": "above",
+          "raw_value": "other"
+        },
+        {
+          "feature": "Average Packet Size",
+          "z_score": -4.696,
+          "direction": "below",
+          "raw_value": 0.763
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "z_score": -4.092,
+          "direction": "below",
+          "raw_value": 0.6945
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -3.848,
+          "direction": "below",
+          "raw_value": 0.8316
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -3.702,
+          "direction": "below",
+          "raw_value": 1.0
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 31.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 19.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_src_rst_ratio",
+          "description": "share of the source's flows terminated by RST",
+          "value": 0.869,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 1.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2695
+        },
+        {
+          "doc_id": "T1046",
+          "title": "Network Service Discovery",
+          "kind": "attack-technique",
+          "score": 0.2017
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1853
+        },
+        {
+          "doc_id": "T1059",
+          "title": "Command and Scripting Interpreter",
+          "kind": "attack-technique",
+          "score": 0.102
+        },
+        {
+          "doc_id": "T1595.001",
+          "title": "Active Scanning: Scanning IP Blocks",
+          "kind": "attack-technique",
+          "score": 0.0923
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-001977",
+          "label": "PortScan",
+          "resolution": "Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+          "similarity": 0.9755
+        },
+        {
+          "incident_id": "INC-006498",
+          "label": "PortScan",
+          "resolution": "Blocked scanning source at the firewall and verified no exposed unintended services.",
+          "similarity": 0.9733
+        },
+        {
+          "incident_id": "INC-006542",
+          "label": "PortScan",
+          "resolution": "Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+          "similarity": 0.9713
+        }
+      ],
+      "related_cves": []
+    },
+    "explanation": "Why PortScan? Service_other, Average Packet Size, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1046 Network Service Discovery. 3 of 3 detection agents concur (signature match), and the closest historical incident (PortScan, similarity 0.98) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:41144 -> 192.168.10.50:4731/TCP (other). Signature agent: PortScan (p=1.00); anomaly agent: Abnormal (score=+0.76); behavioural agent: drift=0.50 [temporal anomaly]. Divergent features: Service_other above baseline (z=+4.9), Average Packet Size below baseline (z=-4.7), Fwd Packet Length Mean below baseline (z=-4.1). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'uncommon port. tiny packets. tiny packets. tiny packets. tiny packets no response. rejected connections closed ports. destination receiving ': T1498.001 Network Denial of Service: Direct Network Flood (0.27), T1046 Network Service Discovery (0.20), T1583.005 Acquire Infrastructure: Botnet (0.19).",
+      "Incident memory: 7/7 nearest historical incidents are PortScan; closest INC-001977 (PortScan, cosine=0.976) was resolved by: Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+      "Cross-agent consistency: 3/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: PortScan (p=1.00) mapped to ATT&CK T1046 Network Service Discovery [Discovery]."
+    ],
+    "recommended_response": "Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+    "reasoner": "structured-cot",
+    "ground_truth": "PortScan"
+  },
+  {
+    "alert_id": "ALERT-000018",
+    "flow_id": "172.16.0.1-192.168.10.51-21357-21-TCP",
+    "timestamp": "T+2285.848s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 21357
+    },
+    "destination": {
+      "ip": "192.168.10.51",
+      "port": 21,
+      "protocol": "TCP",
+      "service": NaN
+    },
+    "attack_type": "BruteForce",
+    "confidence_score": 0.9971,
+    "other_class_probabilities": [
+      {
+        "class": "DoS",
+        "probability": 0.0012
+      },
+      {
+        "class": "BENIGN",
+        "probability": 0.0007
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "MEDIUM",
+    "mitre_attack": {
+      "technique_id": "T1110.001",
+      "technique_name": "Brute Force: Password Guessing",
+      "tactic": "Credential Access",
+      "technique_confidence": 0.8491
+    },
+    "incident_similarity": 0.9915,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "BruteForce",
+          "confidence": 0.932,
+          "attack_probability": 0.972
+        },
+        "agent2_anomaly": {
+          "score": -0.2094,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5155,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.6276
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Average Packet Size",
+          "z_score": -2.295,
+          "direction": "below",
+          "raw_value": 26.4824
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "z_score": -2.042,
+          "direction": "below",
+          "raw_value": 15.7014
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -1.798,
+          "direction": "below",
+          "raw_value": 33.8943
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "z_score": -1.775,
+          "direction": "below",
+          "raw_value": 133.3503
+        },
+        {
+          "feature": "Service_http",
+          "z_score": 1.456,
+          "direction": "above",
+          "raw_value": "nan"
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 62.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 5.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 27.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.4375
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.2753
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2554
+        },
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2155
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1793
+        },
+        {
+          "doc_id": "T1110.003",
+          "title": "Brute Force: Password Spraying",
+          "kind": "attack-technique",
+          "score": 0.1674
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-011555",
+          "label": "BruteForce",
+          "resolution": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+          "similarity": 0.9915
+        },
+        {
+          "incident_id": "INC-011588",
+          "label": "BruteForce",
+          "resolution": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+          "similarity": 0.985
+        },
+        {
+          "incident_id": "INC-011093",
+          "label": "BruteForce",
+          "resolution": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+          "similarity": 0.9847
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2018-15473",
+          "title": "OpenSSH username enumeration"
+        }
+      ]
+    },
+    "explanation": "Why BruteForce? Average Packet Size, Fwd Packet Length Mean, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1110.001 Brute Force: Password Guessing. 2 of 3 detection agents concur (signature match), and the closest historical incident (BruteForce, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:21357 -> 192.168.10.51:21/TCP (nan). Signature agent: BruteForce (p=0.93); anomaly agent: Normal (score=-0.21); behavioural agent: drift=0.52 [temporal anomaly]. Divergent features: Average Packet Size below baseline (z=-2.3), Fwd Packet Length Mean below baseline (z=-2.0), Bwd Packet Length Mean below baseline (z=-1.8). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets. tiny packets. low byte rate slow rate connection. repeated connection attempts same service password guessing. d': T1110.001 Brute Force: Password Guessing (0.28), T1498.001 Network Denial of Service: Direct Network Flood (0.26), T1499.003 Endpoint Denial of Service: Application Exhaustion Flood (0.22).",
+      "Incident memory: 7/7 nearest historical incidents are BruteForce; closest INC-011555 (BruteForce, cosine=0.992) was resolved by: Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: BruteForce (p=1.00) mapped to ATT&CK T1110.001 Brute Force: Password Guessing [Credential Access]."
+    ],
+    "recommended_response": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+    "reasoner": "structured-cot",
+    "ground_truth": "BruteForce"
+  },
+  {
+    "alert_id": "ALERT-000019",
+    "flow_id": "172.16.0.1-192.168.10.50-5340-80-TCP",
+    "timestamp": "T+3185.531s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 5340
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "WebAttack",
+    "confidence_score": 0.9977,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0008
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0004
+      },
+      {
+        "class": "DoS",
+        "probability": 0.0003
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "tactic": "Initial Access",
+      "technique_confidence": 0.4793
+    },
+    "incident_similarity": 0.994,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "WebAttack",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": -0.2887,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5141,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.6232
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": 1.711,
+          "direction": "above",
+          "raw_value": 5414.4282
+        },
+        {
+          "feature": "Average Packet Size",
+          "z_score": 1.6,
+          "direction": "above",
+          "raw_value": 2366.5917
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "z_score": 1.51,
+          "direction": "above",
+          "raw_value": 1642101.8571
+        },
+        {
+          "feature": "Flow IAT Std",
+          "z_score": 1.509,
+          "direction": "above",
+          "raw_value": 2114018.7554
+        },
+        {
+          "feature": "Service_http",
+          "z_score": 1.456,
+          "direction": "above",
+          "raw_value": "http"
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 207.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 17.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 205.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.5263
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.1866
+        },
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.1855
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.1807
+        },
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.18
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1673
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-011610",
+          "label": "WebAttack",
+          "resolution": "Deployed WAF virtual patch for injection payloads and patched vulnerable web application.",
+          "similarity": 0.994
+        },
+        {
+          "incident_id": "INC-017671",
+          "label": "WebAttack",
+          "resolution": "Sanitised input handling, blocked source IP and reviewed web logs for compromise.",
+          "similarity": 0.9905
+        },
+        {
+          "incident_id": "INC-011012",
+          "label": "WebAttack",
+          "resolution": "Deployed WAF virtual patch for injection payloads and patched vulnerable web application.",
+          "similarity": 0.9904
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2021-44228",
+          "title": "Apache Log4j2 JNDI remote code execution (Log4Shell)"
+        },
+        {
+          "cve_id": "CVE-2014-6271",
+          "title": "GNU Bash environment variable injection (Shellshock)"
+        }
+      ]
+    },
+    "explanation": "Why WebAttack? Bwd Packet Length Mean, Average Packet Size, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1190 Exploit Public-Facing Application. 2 of 3 detection agents concur (signature match), and the closest historical incident (WebAttack, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:5340 -> 192.168.10.50:80/TCP (http). Signature agent: WebAttack (p=1.00); anomaly agent: Normal (score=-0.29); behavioural agent: drift=0.51 [temporal anomaly]. Divergent features: Bwd Packet Length Mean above baseline (z=+1.7), Average Packet Size above baseline (z=+1.6), Flow IAT Mean above baseline (z=+1.5). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'large responses. large packets data transfer. idle keep-alive slow rate connection. irregular timing bursts. repeated connection attempts sa': T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.19), T1499.003 Endpoint Denial of Service: Application Exhaustion Flood (0.19), T1498.001 Network Denial of Service: Direct Network Flood (0.18).",
+      "Incident memory: 7/7 nearest historical incidents are WebAttack; closest INC-011610 (WebAttack, cosine=0.994) was resolved by: Deployed WAF virtual patch for injection payloads and patched vulnerable web application.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: WebAttack (p=1.00) mapped to ATT&CK T1190 Exploit Public-Facing Application [Initial Access]."
+    ],
+    "recommended_response": "Deployed WAF virtual patch for injection payloads and patched vulnerable web application.",
+    "reasoner": "structured-cot",
+    "ground_truth": "WebAttack"
+  },
+  {
+    "alert_id": "ALERT-000020",
+    "flow_id": "192.168.10.8-205.174.165.73-45175-443-TCP",
+    "timestamp": "T+1084.520s",
+    "source": {
+      "ip": "192.168.10.8",
+      "port": 45175
+    },
+    "destination": {
+      "ip": "205.174.165.73",
+      "port": 443,
+      "protocol": "TCP",
+      "service": "https"
+    },
+    "attack_type": "Infiltration",
+    "confidence_score": 0.9946,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0043
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      },
+      {
+        "class": "Botnet",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "CRITICAL",
+    "mitre_attack": {
+      "technique_id": "T1041",
+      "technique_name": "Exfiltration Over C2 Channel",
+      "tactic": "Exfiltration",
+      "technique_confidence": 0.4369
+    },
+    "incident_similarity": 0.9746,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "Infiltration",
+          "confidence": 0.776,
+          "attack_probability": 0.776
+        },
+        "agent2_anomaly": {
+          "score": -0.4854,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5021,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.5118
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Total Length of Fwd Packets",
+          "z_score": 2.638,
+          "direction": "above",
+          "raw_value": 216084.0
+        },
+        {
+          "feature": "Total Fwd Packets",
+          "z_score": 2.636,
+          "direction": "above",
+          "raw_value": 217.0
+        },
+        {
+          "feature": "Idle Mean",
+          "z_score": 1.989,
+          "direction": "above",
+          "raw_value": 56669687.0031
+        },
+        {
+          "feature": "Flow Duration",
+          "z_score": 1.794,
+          "direction": "above",
+          "raw_value": 88778691.0
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "z_score": 1.62,
+          "direction": "above",
+          "raw_value": 995.779
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 15.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 6.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 5.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 0.25,
+        "t_src_anomaly_ratio": 0.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris",
+          "kind": "cve",
+          "score": 0.2458
+        },
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2236
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.1656
+        },
+        {
+          "doc_id": "T1041",
+          "title": "Exfiltration Over C2 Channel",
+          "kind": "attack-technique",
+          "score": 0.1607
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1563
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-004307",
+          "label": "Infiltration",
+          "resolution": "Isolated compromised host, reset domain credentials and performed full forensic triage.",
+          "similarity": 0.9746
+        },
+        {
+          "incident_id": "INC-003513",
+          "label": "Infiltration",
+          "resolution": "Quarantined endpoint via EDR, blocked lateral SMB/RDP and hunted for persistence.",
+          "similarity": 0.9585
+        },
+        {
+          "incident_id": "INC-003458",
+          "label": "Infiltration",
+          "resolution": "Isolated compromised host, reset domain credentials and performed full forensic triage.",
+          "similarity": 0.9452
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2017-0144",
+          "title": "Microsoft SMBv1 remote code execution (EternalBlue)"
+        },
+        {
+          "cve_id": "CVE-2019-0708",
+          "title": "Remote Desktop Services remote code execution (BlueKeep)"
+        }
+      ]
+    },
+    "explanation": "Why Infiltration? Total Length of Fwd Packets, Total Fwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1041 Exfiltration Over C2 Channel. 2 of 3 detection agents concur (signature match), and the closest historical incident (Infiltration, similarity 0.97) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 192.168.10.8:45175 -> 205.174.165.73:443/TCP (https). Signature agent: Infiltration (p=0.78); anomaly agent: Normal (score=-0.49); behavioural agent: drift=0.50 [temporal anomaly]. Divergent features: Total Length of Fwd Packets above baseline (z=+2.6), Total Fwd Packets above baseline (z=+2.6), Idle Mean above baseline (z=+2.0). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'large request payload. many forward packets. idle keep-alive slow rate connection. long-lived persistent connection slow long sessions. larg': CVE-2007-6750 Apache HTTP Server slowloris (0.25), T1499.003 Endpoint Denial of Service: Application Exhaustion Flood (0.22), T1498.001 Network Denial of Service: Direct Network Flood (0.17).",
+      "Incident memory: 7/7 nearest historical incidents are Infiltration; closest INC-004307 (Infiltration, cosine=0.975) was resolved by: Isolated compromised host, reset domain credentials and performed full forensic triage.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: Infiltration (p=0.99) mapped to ATT&CK T1041 Exfiltration Over C2 Channel [Exfiltration]."
+    ],
+    "recommended_response": "Isolated compromised host, reset domain credentials and performed full forensic triage.",
+    "reasoner": "structured-cot",
+    "ground_truth": "Infiltration"
+  },
+  {
+    "alert_id": "ALERT-000021",
+    "flow_id": "192.168.10.5-205.174.165.73-61302-8080-TCP",
+    "timestamp": "T+1405.084s",
+    "source": {
+      "ip": "192.168.10.5",
+      "port": 61302
+    },
+    "destination": {
+      "ip": "205.174.165.73",
+      "port": 8080,
+      "protocol": "TCP",
+      "service": "http-alt"
+    },
+    "attack_type": "Botnet",
+    "confidence_score": 0.9979,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0008
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0004
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1571",
+      "technique_name": "Non-Standard Port",
+      "tactic": "Command and Control",
+      "technique_confidence": 0.5797
+    },
+    "incident_similarity": 0.9903,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "Botnet",
+          "confidence": 0.992,
+          "attack_probability": 0.992
+        },
+        "agent2_anomaly": {
+          "score": -0.3354,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.4796,
+          "temporal_anomaly_flag": false
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector"
+        ],
+        "consensus_score": 0.6013
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Service_http-alt",
+          "z_score": 3.438,
+          "direction": "above",
+          "raw_value": "http-alt"
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -1.436,
+          "direction": "below",
+          "raw_value": 249.0
+        },
+        {
+          "feature": "Down/Up Ratio",
+          "z_score": -1.253,
+          "direction": "below",
+          "raw_value": 0.4
+        },
+        {
+          "feature": "Total Backward Packets",
+          "z_score": -1.233,
+          "direction": "below",
+          "raw_value": 2.0
+        },
+        {
+          "feature": "Idle Mean",
+          "z_score": -0.984,
+          "direction": "below",
+          "raw_value": 4647.7868
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 11.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 12.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 6.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1571",
+          "title": "Non-Standard Port",
+          "kind": "attack-technique",
+          "score": 0.367
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2473
+        },
+        {
+          "doc_id": "T1219",
+          "title": "Remote Access Software",
+          "kind": "attack-technique",
+          "score": 0.2429
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1985
+        },
+        {
+          "doc_id": "T1071.001",
+          "title": "Application Layer Protocol: Web Protocols",
+          "kind": "attack-technique",
+          "score": 0.122
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-003230",
+          "label": "Botnet",
+          "resolution": "Blocked beaconing to C2 server on 8080 and remediated infected endpoints via EDR.",
+          "similarity": 0.9903
+        },
+        {
+          "incident_id": "INC-015620",
+          "label": "Botnet",
+          "resolution": "Sinkholed C2 domain, blocked C2 IP and re-imaged infected hosts.",
+          "similarity": 0.9862
+        },
+        {
+          "incident_id": "INC-015365",
+          "label": "Botnet",
+          "resolution": "Sinkholed C2 domain, blocked C2 IP and re-imaged infected hosts.",
+          "similarity": 0.9825
+        }
+      ],
+      "related_cves": []
+    },
+    "explanation": "Why Botnet? Service_http-alt, Total Length of Bwd Packets, connection frequency on the destination port deviate strongly from the benign baseline, which matches the network indicators of T1571 Non-Standard Port. 1 of 3 detection agents concur (signature match), and the closest historical incident (Botnet, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 192.168.10.5:61302 -> 205.174.165.73:8080/TCP (http-alt). Signature agent: Botnet (p=0.99); anomaly agent: Normal (score=-0.34); behavioural agent: drift=0.48. Divergent features: Service_http-alt above baseline (z=+3.4), Total Length of Bwd Packets below baseline (z=-1.4), Down/Up Ratio below baseline (z=-1.3). Temporal deviations: connection frequency on the destination port (z=+12.0), connections received by the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'non-standard port command and control. many distributed sources botnet distributed denial. destination receiving flood of connections on one': T1571 Non-Standard Port (0.37), T1498.001 Network Denial of Service: Direct Network Flood (0.25), T1219 Remote Access Software (0.24).",
+      "Incident memory: 7/7 nearest historical incidents are Botnet; closest INC-003230 (Botnet, cosine=0.990) was resolved by: Blocked beaconing to C2 server on 8080 and remediated infected endpoints via EDR.",
+      "Cross-agent consistency: 1/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: Botnet (p=1.00) mapped to ATT&CK T1571 Non-Standard Port [Command and Control]."
+    ],
+    "recommended_response": "Blocked beaconing to C2 server on 8080 and remediated infected endpoints via EDR.",
+    "reasoner": "structured-cot",
+    "ground_truth": "Botnet"
+  },
+  {
+    "alert_id": "ALERT-000022",
+    "flow_id": "172.16.0.1-192.168.10.50-32487-80-TCP",
+    "timestamp": "T+3011.997s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 32487
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "DoS",
+    "confidence_score": 0.997,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0009
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0009
+      },
+      {
+        "class": "BruteForce",
+        "probability": 0.0003
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1499.002",
+      "technique_name": "Endpoint Denial of Service: Service Exhaustion Flood",
+      "tactic": "Impact",
+      "technique_confidence": 0.6493
+    },
+    "incident_similarity": 0.995,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "DoS",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.5669,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.513,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.7655
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -3.97,
+          "direction": "below",
+          "raw_value": 0.5375
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -3.702,
+          "direction": "below",
+          "raw_value": 1.0
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "z_score": -3.286,
+          "direction": "below",
+          "raw_value": 1.0196
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "z_score": 2.538,
+          "direction": "above",
+          "raw_value": 30729126.25
+        },
+        {
+          "feature": "Average Packet Size",
+          "z_score": -2.341,
+          "direction": "below",
+          "raw_value": 25.0655
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 176.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 18.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 176.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.9615
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.3068
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2454
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2388
+        },
+        {
+          "doc_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris",
+          "kind": "cve",
+          "score": 0.1966
+        },
+        {
+          "doc_id": "T1499",
+          "title": "Endpoint Denial of Service",
+          "kind": "attack-technique",
+          "score": 0.1926
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-016268",
+          "label": "DoS",
+          "resolution": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+          "similarity": 0.995
+        },
+        {
+          "incident_id": "INC-016009",
+          "label": "DoS",
+          "resolution": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+          "similarity": 0.9947
+        },
+        {
+          "incident_id": "INC-016290",
+          "label": "DoS",
+          "resolution": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+          "similarity": 0.9945
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2007-6750",
+          "title": "Apache HTTP Server slowloris"
+        }
+      ]
+    },
+    "explanation": "Why DoS? Bwd Packet Length Mean, Total Length of Bwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1499.002 Endpoint Denial of Service: Service Exhaustion Flood. 3 of 3 detection agents concur (signature match), and the closest historical incident (DoS, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:32487 -> 192.168.10.50:80/TCP (http). Signature agent: DoS (p=1.00); anomaly agent: Abnormal (score=+0.57); behavioural agent: drift=0.51 [temporal anomaly]. Divergent features: Bwd Packet Length Mean below baseline (z=-4.0), Total Length of Bwd Packets below baseline (z=-3.7), Flow Bytes/s below baseline (z=-3.3). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets no response. low byte rate slow rate connection. idle keep-alive slow rate connection. tiny packets. repeated con': T1499.003 Endpoint Denial of Service: Application Exhaustion Flood (0.31), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.25), T1498.001 Network Denial of Service: Direct Network Flood (0.24).",
+      "Incident memory: 7/7 nearest historical incidents are DoS; closest INC-016268 (DoS, cosine=0.995) was resolved by: Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+      "Cross-agent consistency: 3/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: DoS (p=1.00) mapped to ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood [Impact]."
+    ],
+    "recommended_response": "Blocked attacker IP at perimeter; lowered keep-alive timeout to mitigate slow-rate exhaustion.",
+    "reasoner": "structured-cot",
+    "ground_truth": "DoS"
+  },
+  {
+    "alert_id": "ALERT-000023",
+    "flow_id": "95.9.183.140-192.168.10.50-57091-80-TCP",
+    "timestamp": "T+2548.694s",
+    "source": {
+      "ip": "95.9.183.140",
+      "port": 57091
+    },
+    "destination": {
+      "ip": "192.168.10.50",
+      "port": 80,
+      "protocol": "TCP",
+      "service": "http"
+    },
+    "attack_type": "DDoS",
+    "confidence_score": 0.9976,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0008
+      },
+      {
+        "class": "PortScan",
+        "probability": 0.0005
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0003
+      }
+    ],
+    "severity": "HIGH",
+    "mitre_attack": {
+      "technique_id": "T1498.001",
+      "technique_name": "Network Denial of Service: Direct Network Flood",
+      "tactic": "Impact",
+      "technique_confidence": 0.7295
+    },
+    "incident_similarity": 0.9926,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "DDoS",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.6808,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.4997,
+          "temporal_anomaly_flag": false
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector"
+        ],
+        "consensus_score": 0.78
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -4.269,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -4.027,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Flow Packets/s",
+          "z_score": 3.25,
+          "direction": "above",
+          "raw_value": 260465.1163
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "z_score": -2.956,
+          "direction": "below",
+          "raw_value": 3.8623
+        },
+        {
+          "feature": "Active Mean",
+          "z_score": -2.914,
+          "direction": "below",
+          "raw_value": 34.4866
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 788.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 255.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 615.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 1.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.3245
+        },
+        {
+          "doc_id": "T1499.002",
+          "title": "Endpoint Denial of Service: Service Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2816
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.2035
+        },
+        {
+          "doc_id": "T1498",
+          "title": "Network Denial of Service",
+          "kind": "attack-technique",
+          "score": 0.1844
+        },
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.1769
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-005472",
+          "label": "DDoS",
+          "resolution": "Diverted traffic to scrubbing centre via BGP; enabled per-source rate limiting at the edge.",
+          "similarity": 0.9926
+        },
+        {
+          "incident_id": "INC-013784",
+          "label": "DDoS",
+          "resolution": "Activated upstream DDoS scrubbing and SYN cookies; geo-filtered botnet sources.",
+          "similarity": 0.9917
+        },
+        {
+          "incident_id": "INC-005555",
+          "label": "DDoS",
+          "resolution": "Activated upstream DDoS scrubbing and SYN cookies; geo-filtered botnet sources.",
+          "similarity": 0.9908
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2023-44487",
+          "title": "HTTP/2 Rapid Reset"
+        },
+        {
+          "cve_id": "CVE-2013-5211",
+          "title": "NTP monlist amplification"
+        }
+      ]
+    },
+    "explanation": "Why DDoS? Bwd Packet Length Mean, Total Length of Bwd Packets, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1498.001 Network Denial of Service: Direct Network Flood. 2 of 3 detection agents concur (signature match), and the closest historical incident (DDoS, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 95.9.183.140:57091 -> 192.168.10.50:80/TCP (http). Signature agent: DDoS (p=1.00); anomaly agent: Abnormal (score=+0.68); behavioural agent: drift=0.50. Divergent features: Bwd Packet Length Mean below baseline (z=-4.3), Total Length of Bwd Packets below baseline (z=-4.0), Flow Packets/s above baseline (z=+3.2). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets no response. high packet rate flood volumetric traffic. high packet rate burst. short active periods. repeated co': T1498.001 Network Denial of Service: Direct Network Flood (0.32), T1499.002 Endpoint Denial of Service: Service Exhaustion Flood (0.28), T1583.005 Acquire Infrastructure: Botnet (0.20).",
+      "Incident memory: 7/7 nearest historical incidents are DDoS; closest INC-005472 (DDoS, cosine=0.993) was resolved by: Diverted traffic to scrubbing centre via BGP; enabled per-source rate limiting at the edge.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: DDoS (p=1.00) mapped to ATT&CK T1498.001 Network Denial of Service: Direct Network Flood [Impact]."
+    ],
+    "recommended_response": "Diverted traffic to scrubbing centre via BGP; enabled per-source rate limiting at the edge.",
+    "reasoner": "structured-cot",
+    "ground_truth": "DDoS"
+  },
+  {
+    "alert_id": "ALERT-000024",
+    "flow_id": "172.16.0.1-192.168.10.56-28959-139-TCP",
+    "timestamp": "T+648.057s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 28959
+    },
+    "destination": {
+      "ip": "192.168.10.56",
+      "port": 139,
+      "protocol": "TCP",
+      "service": "other"
+    },
+    "attack_type": "PortScan",
+    "confidence_score": 0.998,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0007
+      },
+      {
+        "class": "Infiltration",
+        "probability": 0.0004
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "LOW",
+    "mitre_attack": {
+      "technique_id": "T1046",
+      "technique_name": "Network Service Discovery",
+      "tactic": "Discovery",
+      "technique_confidence": 0.6589
+    },
+    "incident_similarity": 0.9966,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "PortScan",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": 0.7427,
+          "verdict": "Abnormal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.5027,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent2_AnomalyDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.7913
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Service_other",
+          "z_score": 4.879,
+          "direction": "above",
+          "raw_value": "other"
+        },
+        {
+          "feature": "Average Packet Size",
+          "z_score": -4.59,
+          "direction": "below",
+          "raw_value": 0.99
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -4.027,
+          "direction": "below",
+          "raw_value": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -3.992,
+          "direction": "below",
+          "raw_value": 0.4908
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "z_score": -3.747,
+          "direction": "below",
+          "raw_value": 1.4892
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 10.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 3.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_src_rst_ratio",
+          "description": "share of the source's flows terminated by RST",
+          "value": 0.8691,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 1.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2726
+        },
+        {
+          "doc_id": "T1046",
+          "title": "Network Service Discovery",
+          "kind": "attack-technique",
+          "score": 0.204
+        },
+        {
+          "doc_id": "T1583.005",
+          "title": "Acquire Infrastructure: Botnet",
+          "kind": "attack-technique",
+          "score": 0.1875
+        },
+        {
+          "doc_id": "T1059",
+          "title": "Command and Scripting Interpreter",
+          "kind": "attack-technique",
+          "score": 0.1032
+        },
+        {
+          "doc_id": "T1595.001",
+          "title": "Active Scanning: Scanning IP Blocks",
+          "kind": "attack-technique",
+          "score": 0.0934
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-002080",
+          "label": "PortScan",
+          "resolution": "Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+          "similarity": 0.9966
+        },
+        {
+          "incident_id": "INC-002698",
+          "label": "PortScan",
+          "resolution": "Blocked scanning source at the firewall and verified no exposed unintended services.",
+          "similarity": 0.9964
+        },
+        {
+          "incident_id": "INC-002607",
+          "label": "PortScan",
+          "resolution": "Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+          "similarity": 0.9962
+        }
+      ],
+      "related_cves": []
+    },
+    "explanation": "Why PortScan? Service_other, Average Packet Size, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1046 Network Service Discovery. 3 of 3 detection agents concur (signature match), and the closest historical incident (PortScan, similarity 1.00) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:28959 -> 192.168.10.56:139/TCP (other). Signature agent: PortScan (p=1.00); anomaly agent: Abnormal (score=+0.74); behavioural agent: drift=0.50 [temporal anomaly]. Divergent features: Service_other above baseline (z=+4.9), Average Packet Size below baseline (z=-4.6), Total Length of Bwd Packets below baseline (z=-4.0). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'uncommon port. tiny packets. tiny packets no response. tiny packets. tiny packets. rejected connections closed ports. destination receiving ': T1498.001 Network Denial of Service: Direct Network Flood (0.27), T1046 Network Service Discovery (0.20), T1583.005 Acquire Infrastructure: Botnet (0.19).",
+      "Incident memory: 7/7 nearest historical incidents are PortScan; closest INC-002080 (PortScan, cosine=0.997) was resolved by: Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+      "Cross-agent consistency: 3/3 detection agents flagged the flow; no conflicts.",
+      "Conclusion: PortScan (p=1.00) mapped to ATT&CK T1046 Network Service Discovery [Discovery]."
+    ],
+    "recommended_response": "Added scanner to threat-intel blocklist; hardened host firewall on targeted subnet.",
+    "reasoner": "structured-cot",
+    "ground_truth": "PortScan"
+  },
+  {
+    "alert_id": "ALERT-000025",
+    "flow_id": "172.16.0.1-192.168.10.51-53724-21-TCP",
+    "timestamp": "T+2121.675s",
+    "source": {
+      "ip": "172.16.0.1",
+      "port": 53724
+    },
+    "destination": {
+      "ip": "192.168.10.51",
+      "port": 21,
+      "protocol": "TCP",
+      "service": "ftp"
+    },
+    "attack_type": "BruteForce",
+    "confidence_score": 0.9979,
+    "other_class_probabilities": [
+      {
+        "class": "BENIGN",
+        "probability": 0.0007
+      },
+      {
+        "class": "DoS",
+        "probability": 0.0004
+      },
+      {
+        "class": "DDoS",
+        "probability": 0.0002
+      }
+    ],
+    "severity": "MEDIUM",
+    "mitre_attack": {
+      "technique_id": "T1110.001",
+      "technique_name": "Brute Force: Password Guessing",
+      "tactic": "Credential Access",
+      "technique_confidence": 0.8494
+    },
+    "incident_similarity": 0.9939,
+    "root_cause_forensic_evidence": {
+      "agent_findings": {
+        "agent1_signature": {
+          "label": "BruteForce",
+          "confidence": 1.0,
+          "attack_probability": 1.0
+        },
+        "agent2_anomaly": {
+          "score": -0.2636,
+          "verdict": "Normal"
+        },
+        "agent3_behavioral": {
+          "drift_score": 0.507,
+          "temporal_anomaly_flag": true
+        },
+        "agents_flagging": [
+          "Agent1_SignatureDetector",
+          "Agent3_BehavioralCorrelator"
+        ],
+        "consensus_score": 0.6251
+      },
+      "top_divergent_features": [
+        {
+          "feature": "Average Packet Size",
+          "z_score": -2.623,
+          "direction": "below",
+          "raw_value": 17.8947
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "z_score": -2.365,
+          "direction": "below",
+          "raw_value": 10.6501
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "z_score": -1.944,
+          "direction": "below",
+          "raw_value": 27.3126
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "z_score": -1.922,
+          "direction": "below",
+          "raw_value": 88.4438
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "z_score": -1.393,
+          "direction": "below",
+          "raw_value": 273.0
+        }
+      ],
+      "temporal_deviations": [
+        {
+          "feature": "t_dst_conn_count",
+          "description": "connections received by the destination host",
+          "value": 54.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_unique_srcs",
+          "description": "distinct sources hitting the destination host",
+          "value": 4.0,
+          "robust_z": 12.0
+        },
+        {
+          "feature": "t_dst_port_freq",
+          "description": "connection frequency on the destination port",
+          "value": 24.0,
+          "robust_z": 12.0
+        }
+      ],
+      "correlated_events": {
+        "t_src_alert_ratio": 1.0,
+        "t_src_anomaly_ratio": 0.0
+      },
+      "knowledge_matches": [
+        {
+          "doc_id": "T1110.001",
+          "title": "Brute Force: Password Guessing",
+          "kind": "attack-technique",
+          "score": 0.3881
+        },
+        {
+          "doc_id": "T1110.003",
+          "title": "Brute Force: Password Spraying",
+          "kind": "attack-technique",
+          "score": 0.271
+        },
+        {
+          "doc_id": "CVE-2018-15473",
+          "title": "OpenSSH username enumeration",
+          "kind": "cve",
+          "score": 0.2603
+        },
+        {
+          "doc_id": "T1498.001",
+          "title": "Network Denial of Service: Direct Network Flood",
+          "kind": "attack-technique",
+          "score": 0.2409
+        },
+        {
+          "doc_id": "T1499.003",
+          "title": "Endpoint Denial of Service: Application Exhaustion Flood",
+          "kind": "attack-technique",
+          "score": 0.2039
+        }
+      ],
+      "similar_incidents": [
+        {
+          "incident_id": "INC-008552",
+          "label": "BruteForce",
+          "resolution": "Disabled password authentication for SSH, rotated credentials and blocked source.",
+          "similarity": 0.9939
+        },
+        {
+          "incident_id": "INC-009316",
+          "label": "BruteForce",
+          "resolution": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+          "similarity": 0.9921
+        },
+        {
+          "incident_id": "INC-010164",
+          "label": "BruteForce",
+          "resolution": "Locked targeted accounts, enforced MFA and fail2ban on SSH/FTP; blocked source IP.",
+          "similarity": 0.9919
+        }
+      ],
+      "related_cves": [
+        {
+          "cve_id": "CVE-2018-15473",
+          "title": "OpenSSH username enumeration"
+        }
+      ]
+    },
+    "explanation": "Why BruteForce? Average Packet Size, Fwd Packet Length Mean, connections received by the destination host deviate strongly from the benign baseline, which matches the network indicators of T1110.001 Brute Force: Password Guessing. 2 of 3 detection agents concur (signature match), and the closest historical incident (BruteForce, similarity 0.99) supports the assessment.",
+    "reasoning_chain": [
+      "Observation: flow 172.16.0.1:53724 -> 192.168.10.51:21/TCP (ftp). Signature agent: BruteForce (p=1.00); anomaly agent: Normal (score=-0.26); behavioural agent: drift=0.51 [temporal anomaly]. Divergent features: Average Packet Size below baseline (z=-2.6), Fwd Packet Length Mean below baseline (z=-2.4), Bwd Packet Length Mean below baseline (z=-1.9). Temporal deviations: connections received by the destination host (z=+12.0), distinct sources hitting the destination host (z=+12.0).",
+      "Knowledge retrieval (ATT&CK/CVE) for query 'tiny packets. tiny packets. tiny packets. low byte rate slow rate connection. repeated connection attempts same service password guessing. d': T1110.001 Brute Force: Password Guessing (0.39), T1110.003 Brute Force: Password Spraying (0.27), CVE-2018-15473 OpenSSH username enumeration (0.26).",
+      "Incident memory: 7/7 nearest historical incidents are BruteForce; closest INC-008552 (BruteForce, cosine=0.994) was resolved by: Disabled password authentication for SSH, rotated credentials and blocked source.",
+      "Cross-agent consistency: 2/3 detection agents flagged the flow; conflicts: anomaly agent sees the flow as within benign volume envelope (consistent with a low-and-slow or signature-only pattern).",
+      "Conclusion: BruteForce (p=1.00) mapped to ATT&CK T1110.001 Brute Force: Password Guessing [Credential Access]."
+    ],
+    "recommended_response": "Disabled password authentication for SSH, rotated credentials and blocked source.",
+    "reasoner": "structured-cot",
+    "ground_truth": "BruteForce"
+  }
+]

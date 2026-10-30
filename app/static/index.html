@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGENTIC_IDS — Intrusion Detection Dashboard</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-left">
+      <svg class="shield-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M16 4 L26 8 V16 C26 22 21 26.5 16 28 C11 26.5 6 22 6 16 V8 Z" stroke-linejoin="round"/>
+        <path d="M12 16 L15 19 L21 13" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="site-title">AGENTIC_IDS</span>
+      <span class="version-badge">v1.0.0</span>
+    </div>
+
+    <div class="header-center">
+      <span id="status-dot" class="status-dot" aria-label="System status"></span>
+      <span id="status-text" class="status-text">IDLE</span>
+    </div>
+
+    <div class="header-right">
+      <span class="offline-label">OFFLINE MODE</span>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- SECTION 1: DATASET INGESTION -->
+    <section class="panel" id="section-ingestion">
+      <div class="panel-header">
+        <span class="panel-title">01 — DATASET INGESTION &amp; PIPELINE CONFIGURATION</span>
+        <div class="preset-buttons">
+          <span class="preset-label">Preloaded:</span>
+          <button id="btn-preset-cicids" class="btn btn-preset" data-key="mock-cicids-5k" data-name="CIC-IDS2017_sample_5k.csv">CIC-IDS2017 5K</button>
+          <button id="btn-preset-unsw" class="btn btn-preset" data-key="unsw-nb15-5k" data-name="UNSW-NB15_sample_5k.csv">UNSW-NB15 5K</button>
+        </div>
+      </div>
+      <div class="panel-body ingestion-body">
+
+        <!-- Drop Zone -->
+        <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload CSV file">
+          <input type="file" id="file-input" accept=".csv" hidden>
+          <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+          </svg>
+          <p class="dropzone-primary">Drop a <code>.csv</code> capture here, or click to browse</p>
+          <p class="dropzone-secondary">Processed strictly in memory &bull; Max tested: 150 MB</p>
+          <div id="dropzone-file-info" class="dropzone-file-info" hidden>
+            <span id="dz-filename"></span>
+            <span class="dz-sep">|</span>
+            <span id="dz-rowcount"></span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="ingestion-controls">
+          <div class="control-row">
+            <label class="control-label" for="select-label-col">Label Column</label>
+            <select id="select-label-col" class="ids-select">
+              <option value="">Auto-Detect</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label class="control-label" for="input-tau-sig">A1 Signature Threshold (&tau;<sub>sig</sub>)</label>
+            <input type="number" id="input-tau-sig" class="ids-input" min="0.10" max="0.95" step="0.05" value="0.65">
+          </div>
+
+          <div class="control-row">
+            <label class="control-label" for="input-tau-anom">A2 Anomaly Threshold (&tau;<sub>anom</sub>)</label>
+            <input type="number" id="input-tau-anom" class="ids-input" min="0.10" max="0.95" step="0.05" value="0.60">
+          </div>
+
+          <div class="control-row">
+            <label class="control-label" for="input-window">A3 Window (&Delta;t seconds)</label>
+            <input type="number" id="input-window" class="ids-input" min="10" max="300" step="10" value="60">
+          </div>
+
+          <div class="control-row">
+            <label class="control-label" for="input-max-rows">Max Rows</label>
+            <input type="number" id="input-max-rows" class="ids-input" min="1000" max="50000" step="1000" value="15000">
+          </div>
+
+          <div class="control-row control-row-toggle">
+            <label class="control-label" for="check-llm">Agent 4/5 LLM Explanations</label>
+            <input type="checkbox" id="check-llm" checked>
+          </div>
+
+          <div id="error-msg" class="error-msg" hidden></div>
+
+          <button id="btn-run" class="btn btn-primary btn-run">Run Evaluation</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div id="progress-area" class="progress-area" hidden>
+        <div class="progress-stages">
+          <span class="stage-label" data-stage="pre-processing">Pre-processing</span>
+          <span class="stage-sep">&rsaquo;</span>
+          <span class="stage-label" data-stage="agent_1">Agent 1</span>
+          <span class="stage-sep">&rsaquo;</span>
+          <span class="stage-label" data-stage="agent_2">Agent 2</span>
+          <span class="stage-sep">&rsaquo;</span>
+          <span class="stage-label" data-stage="agent_3">Agent 3</span>
+          <span class="stage-sep">&rsaquo;</span>
+          <span class="stage-label" data-stage="agent_4">Agent 4</span>
+          <span class="stage-sep">&rsaquo;</span>
+          <span class="stage-label" data-stage="agent_5">Agent 5</span>
+          <span class="stage-sep">&rsaquo;</span>
+          <span class="stage-label" data-stage="complete">Complete</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+        </div>
+        <p id="progress-message" class="progress-message">Initializing pipeline…</p>
+      </div>
+    </section>
+
+    <!-- RESULTS AREA — hidden until first render -->
+    <div id="results-area" hidden>
+
+      <!-- SECTION 2: KPI CARDS -->
+      <section class="kpi-row" aria-label="Core Performance Summary">
+        <div class="kpi-card" id="kpi-accuracy"
+             title="What % of all flows were correctly classified">
+          <span class="kpi-label">Overall Accuracy</span>
+          <span class="kpi-value" id="kpi-val-accuracy">—</span>
+          <span class="kpi-sub">Multi-class evaluation</span>
+        </div>
+        <div class="kpi-card" id="kpi-recall"
+             title="% of actual attacks the system caught — higher means fewer missed threats">
+          <span class="kpi-label">Detection Recall</span>
+          <span class="kpi-value" id="kpi-val-recall">—</span>
+          <span class="kpi-sub">Macro across all attack classes</span>
+        </div>
+        <div class="kpi-card" id="kpi-far"
+             title="% of normal traffic mistakenly flagged — lower is better for analyst workload">
+          <span class="kpi-label">False Alarm Rate</span>
+          <span class="kpi-value" id="kpi-val-far">—</span>
+          <span class="kpi-sub">Lower is better</span>
+        </div>
+        <div class="kpi-card" id="kpi-compression"
+             title="Raw alerts reduced to actionable incidents through multi-agent correlation">
+          <span class="kpi-label">Alert Compression</span>
+          <span class="kpi-value" id="kpi-val-compression">—</span>
+          <span class="kpi-sub">Target: &gt;80%</span>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Per-Class + Confusion Matrix + Alert Previews -->
+      <section class="section-3-grid">
+
+        <!-- 3A: Per-Class Table -->
+        <div class="panel panel-per-class">
+          <div class="panel-header">
+            <span class="panel-title">Per-Class Performance</span>
+          </div>
+          <div class="panel-body table-scroll">
+            <table class="table-ids" id="per-class-table">
+              <thead>
+                <tr>
+                  <th>Attack Class</th>
+                  <th class="col-blue">Precision</th>
+                  <th class="col-green">Recall</th>
+                  <th>F1-Score</th>
+                  <th>Support</th>
+                </tr>
+              </thead>
+              <tbody id="per-class-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3B: Right Panel -->
+        <div class="panel-right-stack">
+
+          <!-- Confusion Matrix -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Confusion Matrix</span>
+              <span id="cm-dim-badge" class="panel-badge"></span>
+            </div>
+            <div class="panel-body">
+              <div id="cm-grid-wrap" class="cm-wrap"></div>
+              <div class="cm-legend">
+                <span class="cm-legend-item cm-legend-diag">Diagonal (correct)</span>
+                <span class="cm-legend-item cm-legend-off">Off-diagonal (error)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Forensic Alert Preview -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Top Forensic Alerts</span>
+              <a href="#section-alerts" class="panel-link">View All &darr;</a>
+            </div>
+            <div class="panel-body" id="alert-previews"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 4: Forensic Alerts Table -->
+      <section class="panel" id="section-alerts">
+        <div class="panel-header">
+          <span class="panel-title">Forensic Alerts</span>
+          <div class="filter-controls">
+            <input type="text" id="filter-search" class="ids-input ids-input-sm" placeholder="Filter by IP, TTP, attack…">
+            <select id="filter-severity" class="ids-select ids-select-sm">
+              <option value="ALL">All Severities</option>
+              <option value="CRITICAL">Critical</option>
+              <option value="HIGH">High</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="LOW">Low</option>
+              <option value="INFO">Info</option>
+              <option value="BENIGN">Benign</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-body table-scroll">
+          <table class="table-ids" id="alerts-table">
+            <thead>
+              <tr>
+                <th>Alert ID</th>
+                <th>Severity</th>
+                <th>Attack Type</th>
+                <th>Confidence</th>
+                <th>Source &rarr; Dest</th>
+                <th>MITRE TTP</th>
+                <th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div><!-- /results-area -->
+  </main>
+
+  <footer class="site-footer">
+    <span>PROCESS RSS: <strong id="footer-mem">— MB</strong></span>
+    <span class="footer-sep">&bull;</span>
+    <span>THREADS: <strong id="footer-threads">—</strong></span>
+    <span class="footer-sep">&bull;</span>
+    <span>LOCAL OFFLINE</span>
+    <span class="footer-sep">&bull;</span>
+    <a href="/privacy-policy" class="footer-link">Privacy</a>
+    <span class="footer-sep">&bull;</span>
+    <a href="/terms" class="footer-link">Terms</a>
+  </footer>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

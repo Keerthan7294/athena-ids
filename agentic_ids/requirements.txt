@@ -1,0 +1,18 @@
+# --- core (sufficient for the complete pipeline) ---
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.2
+scipy>=1.10
+matplotlib>=3.7
+joblib>=1.3
+
+# --- optional accelerators / integrations (auto-detected; built-in fallbacks are used when absent) ---
+lightgbm>=4.0            # Agent 1 + Agent 5 gradient boosting   (fallback: RandomForest / HistGradientBoosting)
+xgboost>=2.0             # Agent 5 alternative backend
+imbalanced-learn>=0.12   # SMOTE                                  (fallback: built-in SimpleSMOTE)
+faiss-cpu>=1.7           # Agent 4 vector index                   (fallback: exact NumPy cosine index)
+langchain-core>=0.2      # Agent 4 Embeddings interface + prompt chain
+langchain-community>=0.2 # HuggingFace embeddings / Ollama chat model
+# langchain-anthropic    # IDS_LLM_PROVIDER=anthropic
+# langchain-openai       # IDS_LLM_PROVIDER=openai
+# sentence-transformers  # InvestigationConfig.embedding_backend="huggingface"

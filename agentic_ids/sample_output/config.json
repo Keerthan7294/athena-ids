@@ -1,0 +1,74 @@
+{
+  "telemetry": {
+    "n_flows": 24000,
+    "duration_seconds": 3600.0,
+    "seed": 7,
+    "attack_mix": {
+      "DoS": 0.085,
+      "DDoS": 0.11,
+      "PortScan": 0.075,
+      "BruteForce": 0.045,
+      "WebAttack": 0.025,
+      "Infiltration": 0.006,
+      "Botnet": 0.02
+    },
+    "dirty_fraction": 0.01,
+    "duplicate_fraction": 0.01,
+    "label_noise": 0.004,
+    "hard_benign_fraction": 0.15
+  },
+  "preprocessing": {
+    "test_size": 0.2,
+    "iqr_multiplier": 1.5,
+    "iqr_max_drop_fraction": 0.1,
+    "iqr_min_class_rows": 40,
+    "log_transform": true,
+    "n_selected_features": 22,
+    "rf_weight": 0.5,
+    "use_pca": false,
+    "pca_variance": 0.98,
+    "smote_k_neighbors": 5,
+    "smote_target_ratio": 0.35,
+    "random_state": 42
+  },
+  "signature": {
+    "backend": "auto",
+    "tune": true,
+    "tuning_iterations": 6,
+    "cv_folds": 3,
+    "random_state": 42
+  },
+  "anomaly": {
+    "n_estimators": 300,
+    "contamination": 0.02,
+    "max_samples": "auto",
+    "random_state": 42
+  },
+  "behavioral": {
+    "window_seconds": 60.0,
+    "drift_quantile": 0.985
+  },
+  "evidence": {
+    "top_k_features": 5
+  },
+  "investigation": {
+    "kb_top_k": 3,
+    "memory_top_k": 7,
+    "memory_max_incidents": 20000,
+    "vector_backend": "auto",
+    "embedding_backend": "tfidf",
+    "hf_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "llm_provider": "none",
+    "llm_model": "",
+    "stix_bundle_path": null
+  },
+  "meta": {
+    "backend": "auto",
+    "calibration": "auto",
+    "calibration_folds": 3,
+    "oof_folds": 5,
+    "random_state": 42
+  },
+  "output_dir": "/tmp/claude-0/full",
+  "n_report_alerts": 25
+}

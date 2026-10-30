@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  agentic-ids-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentic-ids-dashboard
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PORT=8000
+    volumes:
+      - ./app/data_cache:/app/app/data_cache
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

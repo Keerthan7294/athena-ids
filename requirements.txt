@@ -1,0 +1,17 @@
+# Core ML & Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+polars>=1.0.0
+scikit-learn>=1.3.0
+scipy>=1.10.0
+joblib>=1.3.0
+
+# Asynchronous Web API & Server
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+python-multipart>=0.0.9
+pydantic>=2.6.0
+
+# Optional Accelerators (installed if supported by environment)
+lightgbm>=4.0.0
+xgboost>=2.0.0

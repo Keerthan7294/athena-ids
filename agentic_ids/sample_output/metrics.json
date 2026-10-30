@@ -1,0 +1,421 @@
+{
+  "dataset": "mock-cicids",
+  "data": {
+    "clean_rows": 24000,
+    "modelled_rows": 24000,
+    "train_rows": 19200,
+    "test_rows": 4800,
+    "iqr_removed": {
+      "BENIGN": 325,
+      "Botnet": 7,
+      "BruteForce": 8,
+      "DDoS": 39,
+      "DoS": 2,
+      "Infiltration": 7,
+      "PortScan": 29,
+      "WebAttack": 17
+    }
+  },
+  "selected_features": [
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "PSH Flag Count",
+    "FIN Flag Count",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "Average Packet Size",
+    "Down/Up Ratio",
+    "Active Mean",
+    "Idle Mean",
+    "Service_http",
+    "Service_http-alt",
+    "Service_other"
+  ],
+  "agent1_backend": "random_forest",
+  "agent1_params": {
+    "n_estimators": 250,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt"
+  },
+  "agent5_backend": "hist_gb",
+  "vector_backend": "numpy",
+  "inference_latency_ms_per_flow": 0.9366,
+  "multiclass": {
+    "Agent1_SignatureDetector": {
+      "accuracy": 0.984583,
+      "macro_f1": 0.919925,
+      "weighted_f1": 0.985983,
+      "macro_recall": 0.938426,
+      "roc_auc_macro_ovr": 0.991836,
+      "brier_score": 0.024996,
+      "expected_calibration_error": 0.00468,
+      "binary_attack_vs_benign": {
+        "false_positive_rate": 0.013527,
+        "detection_rate": 0.985302,
+        "false_negative_rate": 0.014698,
+        "roc_auc": 0.99677
+      },
+      "per_class": {
+        "BENIGN": {
+          "precision": 0.9914,
+          "recall": 0.9865,
+          "f1": 0.9889,
+          "fpr": 0.014698,
+          "support": 3031,
+          "roc_auc": 0.9968
+        },
+        "DoS": {
+          "precision": 0.9828,
+          "recall": 0.9757,
+          "f1": 0.9792,
+          "fpr": 0.001595,
+          "support": 411,
+          "roc_auc": 0.9908
+        },
+        "DDoS": {
+          "precision": 0.9962,
+          "recall": 0.9962,
+          "f1": 0.9962,
+          "fpr": 0.000469,
+          "support": 532,
+          "roc_auc": 0.9978
+        },
+        "PortScan": {
+          "precision": 0.9944,
+          "recall": 0.9917,
+          "f1": 0.993,
+          "fpr": 0.00045,
+          "support": 360,
+          "roc_auc": 0.997
+        },
+        "BruteForce": {
+          "precision": 1.0,
+          "recall": 0.9862,
+          "f1": 0.993,
+          "fpr": 0.0,
+          "support": 217,
+          "roc_auc": 1.0
+        },
+        "WebAttack": {
+          "precision": 1.0,
+          "recall": 0.9918,
+          "f1": 0.9959,
+          "fpr": 0.0,
+          "support": 122,
+          "roc_auc": 0.9998
+        },
+        "Infiltration": {
+          "precision": 0.3333,
+          "recall": 0.6,
+          "f1": 0.4286,
+          "fpr": 0.007547,
+          "support": 30,
+          "roc_auc": 0.9581
+        },
+        "Botnet": {
+          "precision": 0.9896,
+          "recall": 0.9794,
+          "f1": 0.9845,
+          "fpr": 0.000213,
+          "support": 97,
+          "roc_auc": 0.9946
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "BENIGN",
+          "DoS",
+          "DDoS",
+          "PortScan",
+          "BruteForce",
+          "WebAttack",
+          "Infiltration",
+          "Botnet"
+        ],
+        "matrix": [
+          [
+            2990,
+            6,
+            0,
+            0,
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            5,
+            401,
+            1,
+            2,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            530,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            357,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            214,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            121,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            95
+          ]
+        ]
+      }
+    },
+    "Agent5_MetaClassifier (final)": {
+      "accuracy": 0.994167,
+      "macro_f1": 0.970123,
+      "weighted_f1": 0.994103,
+      "macro_recall": 0.963649,
+      "roc_auc_macro_ovr": 0.990659,
+      "brier_score": 0.010426,
+      "expected_calibration_error": 0.001071,
+      "binary_attack_vs_benign": {
+        "false_positive_rate": 0.002309,
+        "detection_rate": 0.991521,
+        "false_negative_rate": 0.008479,
+        "roc_auc": 0.998574
+      },
+      "per_class": {
+        "BENIGN": {
+          "precision": 0.9951,
+          "recall": 0.9977,
+          "f1": 0.9964,
+          "fpr": 0.008479,
+          "support": 3031,
+          "roc_auc": 0.9986
+        },
+        "DoS": {
+          "precision": 0.9902,
+          "recall": 0.983,
+          "f1": 0.9866,
+          "fpr": 0.000911,
+          "support": 411,
+          "roc_auc": 0.99
+        },
+        "DDoS": {
+          "precision": 0.9962,
+          "recall": 0.9962,
+          "f1": 0.9962,
+          "fpr": 0.000469,
+          "support": 532,
+          "roc_auc": 0.9973
+        },
+        "PortScan": {
+          "precision": 0.9944,
+          "recall": 0.9944,
+          "f1": 0.9944,
+          "fpr": 0.00045,
+          "support": 360,
+          "roc_auc": 0.9969
+        },
+        "BruteForce": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "support": 217,
+          "roc_auc": 1.0
+        },
+        "WebAttack": {
+          "precision": 1.0,
+          "recall": 0.9918,
+          "f1": 0.9959,
+          "fpr": 0.0,
+          "support": 122,
+          "roc_auc": 0.9982
+        },
+        "Infiltration": {
+          "precision": 0.8519,
+          "recall": 0.7667,
+          "f1": 0.807,
+          "fpr": 0.000839,
+          "support": 30,
+          "roc_auc": 0.9473
+        },
+        "Botnet": {
+          "precision": 0.9896,
+          "recall": 0.9794,
+          "f1": 0.9845,
+          "fpr": 0.000213,
+          "support": 97,
+          "roc_auc": 0.9969
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "BENIGN",
+          "DoS",
+          "DDoS",
+          "PortScan",
+          "BruteForce",
+          "WebAttack",
+          "Infiltration",
+          "Botnet"
+        ],
+        "matrix": [
+          [
+            3024,
+            3,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            3,
+            404,
+            1,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            530,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            358,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            217,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            121,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            23,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            95
+          ]
+        ]
+      }
+    }
+  },
+  "binary_detectors": {
+    "Agent2_AnomalyDetector": {
+      "precision": 0.928734,
+      "recall": 0.692482,
+      "f1": 0.793394,
+      "false_positive_rate": 0.031013,
+      "roc_auc": 0.921424
+    },
+    "Agent3_BehavioralCorrelator": {
+      "precision": 0.935208,
+      "recall": 0.432448,
+      "f1": 0.591419,
+      "false_positive_rate": 0.017486,
+      "roc_auc": 0.926364
+    }
+  }
+}
