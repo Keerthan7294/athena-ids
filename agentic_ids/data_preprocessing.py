@@ -31,7 +31,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 from config import BENIGN_LABEL, CANONICAL_CLASSES, RAW_LABEL_MAP, NotFittedError, PreprocessingConfig
-from mock_telemetry import CATEGORICAL_FEATURES, LABEL_COLUMN, METADATA_COLUMNS, NUMERIC_FEATURES
+from mock_telemetry import CATEGORICAL_FEATURES, LABEL_COLUMN, METADATA_COLUMNS, NUMERIC_FEATURES, PORT_SERVICE
 
 logger = logging.getLogger("ids.preprocessing")
 
@@ -165,9 +165,28 @@ class NetworkDataPreprocessor:
             raise ValueError("Received an empty dataframe")
         out = df.copy()
         out.columns = [str(c).strip() for c in out.columns]
-        missing = [c for c in self.numeric_features + self.categorical_features if c not in out.columns]
-        if missing:
-            raise ValueError(f"Input is missing required feature columns: {missing}")
+
+        # Auto-fill missing categorical features if absent
+        for c in self.categorical_features:
+            if c not in out.columns:
+                if c == "Service":
+                    if "Dst Port" in out.columns:
+                        dst_p = pd.to_numeric(out["Dst Port"], errors="coerce").fillna(80).astype(int)
+                        out["Service"] = dst_p.map(lambda p: PORT_SERVICE.get(int(p), "other"))
+                    else:
+                        out["Service"] = "other"
+                elif c == "Protocol":
+                    out["Protocol"] = "TCP"
+                else:
+                    out[c] = "other"
+
+        # Auto-fill missing numeric features with NaN (imputed with median later)
+        missing_num = [c for c in self.numeric_features if c not in out.columns]
+        if len(missing_num) == len(self.numeric_features):
+            raise ValueError("Input is missing all required numeric feature columns")
+        for c in missing_num:
+            out[c] = np.nan
+
         n0 = len(out)
 
         for col in self.numeric_features:
@@ -329,14 +348,28 @@ class NetworkDataPreprocessor:
         strategy = {int(c): target for c, n in counts.items() if n < target}
         if not strategy:
             return X, y
-        k = max(1, min(self.cfg.smote_k_neighbors, int(counts.min()) - 1))
-        try:
-            from imblearn.over_sampling import SMOTE  # type: ignore
-            sampler = SMOTE(sampling_strategy=strategy, k_neighbors=k, random_state=self.cfg.random_state)
-            backend = "imbalanced-learn"
-        except ImportError:
-            sampler = SimpleSMOTE(strategy, k_neighbors=k, random_state=self.cfg.random_state)
+        min_class_count = int(counts.min())
+        k = max(1, min(self.cfg.smote_k_neighbors, min_class_count - 1))
+        backend = "built-in"
+        sampler = None
+        if min_class_count >= 2:
+            try:
+                from imblearn.over_sampling import SMOTE  # type: ignore
+                sampler = SMOTE(sampling_strategy=strategy, k_neighbors=k, random_state=self.cfg.random_state)
+                backend = "imbalanced-learn"
+            except Exception:
+                sampler = SimpleSMOTE(strategy, k_neighbors=k, random_state=self.cfg.random_state)
+                backend = "built-in"
+        else:
+            sampler = SimpleSMOTE(strategy, k_neighbors=1, random_state=self.cfg.random_state)
             backend = "built-in"
-        Xr, yr = sampler.fit_resample(X, y)
+
+        try:
+            Xr, yr = sampler.fit_resample(X, y)
+        except Exception:
+            sampler = SimpleSMOTE(strategy, k_neighbors=1, random_state=self.cfg.random_state)
+            Xr, yr = sampler.fit_resample(X, y)
+            backend = "built-in-fallback"
+
         logger.debug("SMOTE (%s) %d -> %d rows", backend, len(y), len(yr))
         return Xr.astype(np.float32), yr

@@ -73,6 +73,7 @@ _ALIASES: Dict[str, Sequence[str]] = {
     "Src Port": ["srcport", "sourceport", "sport"],
     "Dst Port": ["dstport", "destinationport", "dport"],
     "Protocol": ["protocol", "proto"],
+    "Service": ["service", "proto_service", "app", "application", "serv"],
     "Timestamp": ["timestamp", "stime", "starttime"],
     "Label": ["label", "attackcat", "class"],
     "Flow Duration": ["flowduration"],

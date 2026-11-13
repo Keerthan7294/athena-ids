@@ -23,7 +23,14 @@ if str(AGENTIC_IDS_DIR) not in sys.path:
 
 from config import BENIGN_LABEL, CANONICAL_CLASSES, RAW_LABEL_MAP, IDSError, TelemetryConfig
 from datasets import SCHEMAS, DatasetSchema, _ALIASES, _PROTO_NAMES, _key
-from mock_telemetry import CATEGORICAL_FEATURES, LABEL_COLUMN, METADATA_COLUMNS, NUMERIC_FEATURES, MockTelemetryGenerator
+from mock_telemetry import (
+    CATEGORICAL_FEATURES,
+    LABEL_COLUMN,
+    METADATA_COLUMNS,
+    NUMERIC_FEATURES,
+    PORT_SERVICE,
+    MockTelemetryGenerator,
+)
 from tests.fixtures import make_unsw_like_csv
 
 logger = logging.getLogger("ids.data_service")
@@ -262,6 +269,22 @@ class DataService:
 
         if "Protocol" not in df.columns:
             df["Protocol"] = "TCP"
+        else:
+            proto = pd.to_numeric(df["Protocol"], errors="coerce")
+            if proto.notna().mean() > 0.8:
+                df["Protocol"] = proto.map(lambda p: _PROTO_NAMES.get(int(p), f"IP{int(p)}") if pd.notna(p) else "TCP")
+            df["Protocol"] = df["Protocol"].fillna("TCP").replace(["", "nan", "NaN"], "TCP")
+
+        if "Service" not in df.columns:
+            dst_p = pd.to_numeric(df.get("Dst Port", 80), errors="coerce").fillna(80).astype(int)
+            df["Service"] = dst_p.map(lambda p: PORT_SERVICE.get(int(p), "other"))
+        else:
+            df["Service"] = df["Service"].fillna("other").replace(["", "nan", "NaN"], "other")
+
+        # Ensure canonical numeric features exist (missing will be median-imputed)
+        for col in NUMERIC_FEATURES:
+            if col not in df.columns:
+                df[col] = np.nan
 
         if "Flow ID" not in df.columns:
             df["Flow ID"] = [f"flow-{i:06d}" for i in range(n)]
