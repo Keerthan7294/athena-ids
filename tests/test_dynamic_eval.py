@@ -188,20 +188,10 @@ class TestDynamicEvaluation(unittest.TestCase):
         # 6. GET / (static index.html)
         res = self.client.get("/")
         self.assertEqual(res.status_code, 200)
-        self.assertIn("AGENTIC_IDS", res.text)
-        self.assertIn("Network Intrusion Detection & Flow Triage Console", res.text)
+        self.assertIn("Athena IDS", res.text)
+        self.assertIn("Evaluation Console", res.text)
 
-        # 7. GET /privacy-policy
-        res = self.client.get("/privacy-policy")
-        self.assertEqual(res.status_code, 200)
-        self.assertIn("Telemetry Data Retention & Local Inference Policy", res.text)
-
-        # 8. GET /terms
-        res = self.client.get("/terms")
-        self.assertEqual(res.status_code, 200)
-        self.assertIn("Acceptable Use Terms & Dual-Use Research Disclaimer", res.text)
-
-        # 9. GET /favicon.ico
+        # 7. GET /favicon.ico
         res = self.client.get("/favicon.ico")
         self.assertEqual(res.status_code, 200)
 

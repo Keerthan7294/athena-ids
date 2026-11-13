@@ -1,4 +1,4 @@
-# Agentic IDS: 5-Agent Network Intrusion Detection & Forensic Triage System
+# Athena IDS: 5-Agent Network Intrusion Detection & Forensic Triage System
 
 A high-performance, containerized multi-agent intrusion detection and explainable forensic triage web console. Evaluates raw network flow telemetry (e.g. CIC-IDS2017, UNSW-NB15, or custom CSV captures) through a 5-agent pipeline, providing real-time forensic insights and alert volume compression.
 
@@ -135,3 +135,4 @@ Run the automated evaluation test suite:
 ```bash
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
+

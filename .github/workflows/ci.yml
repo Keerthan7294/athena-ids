@@ -1,4 +1,4 @@
-name: Agentic IDS Dynamic CI & Container Build
+name: Athena IDS Dynamic CI & Container Build
 
 on:
   push:
@@ -56,3 +56,4 @@ jobs:
           file: ./Dockerfile
           push: false
           tags: agentic-ids:latest
+

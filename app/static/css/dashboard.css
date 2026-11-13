@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AGENTIC_IDS — Intrusion Detection Dashboard
+   ATHENA_IDS — Intrusion Detection & Evaluation Dashboard
    Pure CSS design system. No frameworks. No gradients. No glow effects.
    ========================================================================== */
 
@@ -7,17 +7,20 @@
    CSS Custom Properties — Palette
    -------------------------------------------------------------------------- */
 :root {
-  --bg:          #0f172a; /* slate-900 */
-  --card:        #1e293b; /* slate-800 */
-  --border:      #334155; /* slate-700 */
+  --bg: #0f172a;
+  /* slate-900 */
+  --card: #1e293b;
+  /* slate-800 */
+  --border: #334155;
+  /* slate-700 */
 
-  --text-primary:   #f8fafc;
+  --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
 
-  --green:  #10b981;
-  --amber:  #f59e0b;
-  --red:    #ef4444;
-  --blue:   #3b82f6;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --blue: #3b82f6;
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -29,7 +32,9 @@
 /* --------------------------------------------------------------------------
    Reset
    -------------------------------------------------------------------------- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -68,10 +73,23 @@ code {
 /* --------------------------------------------------------------------------
    Scrollbar
    -------------------------------------------------------------------------- */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: #475569; }
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
 
 /* --------------------------------------------------------------------------
    HEADER
@@ -122,6 +140,14 @@ code {
   padding: 1px 6px;
 }
 
+.site-subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-left: 8px;
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+}
+
 .header-center {
   display: flex;
   align-items: center;
@@ -140,14 +166,33 @@ code {
   flex-shrink: 0;
 }
 
-.status-dot.idle    { background-color: var(--text-secondary); }
-.status-dot.busy    { background-color: var(--blue); animation: pulse 1.4s ease-in-out infinite; }
-.status-dot.complete { background-color: var(--green); }
-.status-dot.error   { background-color: var(--red); }
+.status-dot.idle {
+  background-color: var(--text-secondary);
+}
+
+.status-dot.busy {
+  background-color: var(--blue);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.status-dot.complete {
+  background-color: var(--green);
+}
+
+.status-dot.error {
+  background-color: var(--red);
+}
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.35; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .status-text {
@@ -445,10 +490,23 @@ code {
   border-color: var(--blue);
 }
 
-.ids-input { width: 90px; text-align: right; }
-.ids-select { width: 160px; }
-.ids-input-sm { width: 160px; text-align: left; }
-.ids-select-sm { width: 130px; }
+.ids-input {
+  width: 90px;
+  text-align: right;
+}
+
+.ids-select {
+  width: 160px;
+}
+
+.ids-input-sm {
+  width: 160px;
+  text-align: left;
+}
+
+.ids-select-sm {
+  width: 130px;
+}
 
 /* --------------------------------------------------------------------------
    ERROR MESSAGE
@@ -564,10 +622,21 @@ code {
   color: var(--text-primary);
 }
 
-.kpi-value.good   { color: var(--green); }
-.kpi-value.warn   { color: var(--amber); }
-.kpi-value.bad    { color: var(--red);   }
-.kpi-value.neutral { color: var(--blue); }
+.kpi-value.good {
+  color: var(--green);
+}
+
+.kpi-value.warn {
+  color: var(--amber);
+}
+
+.kpi-value.bad {
+  color: var(--red);
+}
+
+.kpi-value.neutral {
+  color: var(--blue);
+}
 
 .kpi-sub {
   font-family: var(--font-mono);
@@ -625,7 +694,7 @@ code {
   vertical-align: middle;
 }
 
-.table-ids tbody tr:hover > td {
+.table-ids tbody tr:hover>td {
   background-color: rgba(255, 255, 255, 0.025);
 }
 
@@ -633,8 +702,13 @@ code {
   cursor: pointer;
 }
 
-.col-blue { color: var(--blue); }
-.col-green { color: var(--green); }
+.col-blue {
+  color: var(--blue);
+}
+
+.col-green {
+  color: var(--green);
+}
 
 /* Per-class row borders */
 .row-benign td:first-child {
@@ -784,8 +858,13 @@ code {
   border-radius: 2px;
 }
 
-.cm-legend-diag::before  { background-color: rgba(59, 130, 246, 0.7); }
-.cm-legend-off::before   { background-color: rgba(239, 68, 68, 0.5); }
+.cm-legend-diag::before {
+  background-color: rgba(59, 130, 246, 0.7);
+}
+
+.cm-legend-off::before {
+  background-color: rgba(239, 68, 68, 0.5);
+}
 
 /* --------------------------------------------------------------------------
    ALERT PREVIEW CARDS

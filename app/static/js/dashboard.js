@@ -1,5 +1,5 @@
 /**
- * AGENTIC_IDS — Intrusion Detection Dashboard
+ * ATHENA_IDS — Intrusion Detection & Evaluation Dashboard
  * Vanilla JS, no frameworks, no imports.
  * All fetch calls handle network errors gracefully with UI error messages.
  */
@@ -751,14 +751,16 @@ function showProgress() {
 function setStatus(s) {
   const dot  = $('status-dot');
   const text = $('status-text');
-  dot.className = `status-dot ${s}`;
-  const labels = {
-    idle:       'IDLE',
-    processing: 'PROCESSING',
-    complete:   'COMPLETE',
-    error:      'ERROR',
-  };
-  text.textContent = labels[s] || s.toUpperCase();
+  if (dot) dot.className = `status-dot ${s}`;
+  if (text) {
+    const labels = {
+      idle:       'IDLE',
+      processing: 'PROCESSING',
+      complete:   'COMPLETE',
+      error:      'ERROR',
+    };
+    text.textContent = labels[s] || s.toUpperCase();
+  }
 }
 
 /* --------------------------------------------------------------------------

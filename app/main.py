@@ -33,7 +33,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)-7s | 
 logger = logging.getLogger("ids.api")
 
 app = FastAPI(
-    title="Agentic IDS - 5-Agent Cyber Threat Triage Platform",
+    title="Athena IDS - 5-Agent Cyber Threat Triage Platform",
     description="Containerized, local multi-agent intrusion detection and explainable forensic triage web application.",
     version="1.0.0",
 )
@@ -107,7 +107,7 @@ async def health_check() -> Dict[str, Any]:
 
     return {
         "status": "healthy",
-        "service": "Agentic-IDS-5Agent-Pipeline",
+        "service": "Athena-IDS-5Agent-Pipeline",
         "version": "1.0.0-stable",
         "model_ready": True,
         "backends": {
@@ -196,7 +196,7 @@ async def execute_benchmark(req: ExecuteBenchmarkRequest) -> Dict[str, Any]:
     return {
         "task_id": task_id,
         "status": "queued",
-        "message": "5-Agent Intrusion Detection & Forensic Triage Pipeline initialized.",
+        "message": "Athena IDS: 5-Agent Intrusion Detection & Forensic Triage Pipeline initialized.",
         "config": {
             "tau_signature": req.tau_signature,
             "tau_anomaly": req.tau_anomaly,
@@ -267,24 +267,6 @@ async def favicon() -> FileResponse:
     if fav.exists():
         return FileResponse(fav, media_type="image/x-icon")
     raise HTTPException(status_code=404, detail="Favicon not found")
-
-
-@app.get("/privacy-policy", tags=["Compliance"])
-async def serve_privacy_policy() -> FileResponse:
-    """Serve data privacy and local telemetry retention policy."""
-    policy_file = STATIC_DIR / "privacy-policy.html"
-    if not policy_file.exists():
-        raise HTTPException(status_code=404, detail="Privacy policy file not found.")
-    return FileResponse(policy_file)
-
-
-@app.get("/terms", tags=["Compliance"])
-async def serve_terms() -> FileResponse:
-    """Serve acceptable use terms and dual-use research disclaimer."""
-    terms_file = STATIC_DIR / "terms.html"
-    if not terms_file.exists():
-        raise HTTPException(status_code=404, detail="Terms of service file not found.")
-    return FileResponse(terms_file)
 
 
 @app.get("/", tags=["UI"])

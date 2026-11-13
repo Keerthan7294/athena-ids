@@ -29,3 +29,6 @@ app/data_cache/uploads/*
 
 # Logs
 *.log
+
+
+last_simulation_results.json

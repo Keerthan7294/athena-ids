@@ -1,11 +1,11 @@
 version: '3.8'
 
 services:
-  agentic-ids-web:
+  athena-ids-web:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: agentic-ids-dashboard
+    container_name: athena-ids-dashboard
     restart: unless-stopped
     ports:
       - "8000:8000"
